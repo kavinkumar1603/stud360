@@ -234,6 +234,7 @@ app.get('/api/data', authenticateToken, async (req, res) => {
       leavesData = leavesRes || [];
       internshipsData = (internshipsRes || []).map(item => ({
         ...item,
+        advisor_status: item.advisor_status || 'PENDING',
         student_name: currentStudent?.name || '',
         student_roll: currentStudent?.roll_no || '',
         student_dept: currentStudent?.department || '',
@@ -376,6 +377,7 @@ app.get('/api/data', authenticateToken, async (req, res) => {
         const st = internStudentsMap.get(item.student_id) || stMap.get(item.student_id);
         return {
           ...item,
+          advisor_status: item.advisor_status || 'PENDING',
           student_name: st?.name || '',
           student_roll: st?.roll_no || '',
           student_dept: st?.department || '',
@@ -641,6 +643,11 @@ app.post('/api/internships', authenticateToken, async (req, res) => {
     if (error) throw error;
     res.json(inserted);
   } catch (error) {
+    if (error.code === 'PGRST204' || error.code === '42703' || (error.message && (error.message.includes('advisor_status') || error.message.includes('advisor_remarks')))) {
+      return res.status(500).json({
+        error: "Approval columns do not exist on 'internships' table yet. Please run 'add_internship_approval.sql' in the Supabase SQL Editor."
+      });
+    }
     if (error.code === 'PGRST205' || (error.message && error.message.includes('schema cache'))) {
       return res.status(500).json({
         error: "Table 'internships' does not exist in Supabase yet. Please run 'internships_schema.sql' in the Supabase SQL Editor."
@@ -658,6 +665,11 @@ app.put('/api/internships/:id', authenticateToken, async (req, res) => {
     if (error) throw error;
     res.json(updated);
   } catch (error) {
+    if (error.code === 'PGRST204' || error.code === '42703' || (error.message && (error.message.includes('advisor_status') || error.message.includes('advisor_remarks')))) {
+      return res.status(500).json({
+        error: "Approval columns do not exist on 'internships' table yet. Please run 'add_internship_approval.sql' in the Supabase SQL Editor."
+      });
+    }
     if (error.code === 'PGRST205' || (error.message && error.message.includes('schema cache'))) {
       return res.status(500).json({
         error: "Table 'internships' does not exist in Supabase yet. Please run 'internships_schema.sql' in the Supabase SQL Editor."

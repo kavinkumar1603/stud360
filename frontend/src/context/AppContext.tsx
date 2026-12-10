@@ -78,6 +78,7 @@ interface AppContextType {
   addInternship: (data: Partial<Internship>) => Promise<void>;
   updateInternship: (id: string, data: Partial<Internship>) => Promise<void>;
   deleteInternship: (id: string) => Promise<void>;
+  advisorReviewInternship: (id: string, status: AdvisorStatus, remarks?: string) => Promise<void>;
   resetToDefaultData: () => void;
 }
 
@@ -772,7 +773,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         throw new Error(errData.error || 'Failed to update internship');
       }
       const updated = await res.json();
-      setInternships(prev => prev.map(i => i.id === id ? updated : i));
+      setInternships(prev => prev.map(i => i.id === id ? { ...i, ...updated } : i));
       addToast('Internship updated successfully', 'success');
     } catch (error: any) {
       addToast(error.message || 'Error updating internship', 'error');
@@ -795,6 +796,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch (error: any) {
       addToast(error.message || 'Error deleting internship', 'error');
       console.error('Error deleting internship:', error);
+    }
+  };
+
+  const advisorReviewInternship = async (id: string, status: AdvisorStatus, remarks?: string) => {
+    try {
+      const payload: Partial<Internship> = { advisor_status: status };
+      if (remarks !== undefined) {
+        payload.advisor_remarks = remarks;
+      }
+      const res = await fetch(`${API_URL}/internships/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${sessionStorage.getItem('token')}` },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed to review internship');
+      }
+      const updated = await res.json();
+      setInternships(prev => prev.map(i => i.id === id ? { ...i, ...updated } : i));
+      addToast(`Internship ${status.toLowerCase()}`, status === 'APPROVED' ? 'success' : 'info');
+    } catch (error: any) {
+      addToast(error.message || 'Error reviewing internship', 'error');
+      console.error('Error reviewing internship:', error);
     }
   };
 
@@ -844,6 +869,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addInternship,
         updateInternship,
         deleteInternship,
+        advisorReviewInternship,
         resetToDefaultData
       }}
     >

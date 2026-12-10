@@ -166,5 +166,7 @@ export interface Internship {
     completion_certificate?: string;
     internship_report?: string;
   };
+  advisor_status?: AdvisorStatus;
+  advisor_remarks?: string;
   created_at: string;
 }

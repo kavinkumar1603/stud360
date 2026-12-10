@@ -138,6 +138,15 @@ export const InternshipsListView: React.FC<InternshipsListViewProps> = ({
                     >
                       {internship.status}
                     </span>
+                    <span className={`px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider rounded-md ${
+                      internship.advisor_status === 'APPROVED'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
+                        : internship.advisor_status === 'REJECTED'
+                          ? 'bg-rose-50 text-rose-700 border border-rose-200/60'
+                          : 'bg-slate-100 text-slate-600'
+                    }`}>
+                      {internship.advisor_status === 'APPROVED' ? 'Approved' : internship.advisor_status === 'REJECTED' ? 'Rejected' : 'Pending'}
+                    </span>
                   </div>
                   <div className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-[#F5F4FE] group-hover:text-[#7C69EF] group-hover:border-[#DDD6FE] transition-colors shrink-0">
                     <ArrowUpRight className="w-4 h-4" />

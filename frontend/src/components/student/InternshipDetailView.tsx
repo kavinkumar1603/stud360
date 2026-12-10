@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Internship } from '../../types';
-import { ArrowLeft, Briefcase, Calendar, MapPin, Building2, User, Mail, Phone, ExternalLink, Pencil, Trash2, FileText, Download } from 'lucide-react';
+import { ArrowLeft, Briefcase, Calendar, MapPin, Building2, User, Mail, Phone, ExternalLink, Pencil, Trash2, FileText, Download, CheckCircle2, XCircle, Clock, Check, X, ShieldCheck } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 interface InternshipDetailViewProps {
@@ -13,7 +13,14 @@ interface InternshipDetailViewProps {
 }
 
 export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ internship, onBack, onEdit, canEdit = true }) => {
-  const { deleteInternship, students, role } = useApp();
+  const { internships, deleteInternship, advisorReviewInternship, students, role } = useApp();
+
+  // Keep live state in sync after approval/rejection
+  const currentInternship = internships.find(i => i.id === internship.id) || internship;
+  const approvalStatus = currentInternship.advisor_status || 'PENDING';
+
+  const [remarksInput, setRemarksInput] = useState(currentInternship.advisor_remarks || '');
+  const [isReviewPending, setIsReviewPending] = useState(false);
 
   const isAdvisor = role === 'ADVISOR';
   const theme = isAdvisor
@@ -40,11 +47,11 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
         editBtn: 'bg-[#F5F4FE] text-[#634FE2] hover:bg-[#EAE7FD]'
       };
   // Resolve student details
-  const student = students.find(s => s.id === internship.student_id);
-  const studentName = internship.student_name || student?.name || 'Student';
-  const studentRoll = internship.student_roll || student?.roll_no || '';
-  const studentDept = internship.student_dept || student?.department || '';
-  const studentSection = internship.student_section || student?.section || '';
+  const student = students.find(s => s.id === currentInternship.student_id);
+  const studentName = currentInternship.student_name || student?.name || 'Student';
+  const studentRoll = currentInternship.student_roll || student?.roll_no || '';
+  const studentDept = currentInternship.student_dept || student?.department || '';
+  const studentSection = currentInternship.student_section || student?.section || '';
   const studentEmail = student?.email || '';
 
   const calculateDuration = (start: string, end?: string, status?: string) => {
@@ -62,9 +69,19 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
 
   const handleDelete = async () => {
     if (confirm('Are you sure you want to delete this internship record?')) {
-      await deleteInternship(internship.id);
+      await deleteInternship(currentInternship.id);
       onBack();
     }
+  };
+
+  const handleReview = async (status: 'APPROVED' | 'REJECTED') => {
+    setIsReviewPending(true);
+    await advisorReviewInternship(
+      currentInternship.id,
+      status,
+      remarksInput.trim() || (status === 'APPROVED' ? 'Approved by Faculty Advisor' : '')
+    );
+    setIsReviewPending(false);
   };
 
   return (
@@ -81,7 +98,7 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
         <div className="flex items-center gap-2">
           {canEdit && onEdit && (
             <button
-              onClick={() => onEdit(internship)}
+              onClick={() => onEdit(currentInternship)}
               className={`flex items-center gap-2 px-4 py-2 ${theme.editBtn} rounded-full text-xs font-bold transition-colors cursor-pointer`}
             >
               <Pencil className="w-3.5 h-3.5" />
@@ -129,6 +146,69 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
         </div>
       )}
 
+      {/* Advisor Approval Panel */}
+      {role === 'ADVISOR' && (
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-extrabold text-slate-900">Advisor Verification & Approval</h3>
+                <p className="text-xs text-slate-500">Approve or reject this student internship submission</p>
+              </div>
+            </div>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider w-fit ${
+              approvalStatus === 'APPROVED'
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                : approvalStatus === 'REJECTED'
+                  ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                  : 'bg-amber-50 text-amber-700 border border-amber-200'
+            }`}>
+              {approvalStatus === 'APPROVED' ? (
+                <CheckCircle2 className="w-3.5 h-3.5" />
+              ) : approvalStatus === 'REJECTED' ? (
+                <XCircle className="w-3.5 h-3.5" />
+              ) : (
+                <Clock className="w-3.5 h-3.5" />
+              )}
+              {approvalStatus === 'APPROVED' ? 'Approved' : approvalStatus === 'REJECTED' ? 'Rejected' : 'Pending Approval'}
+            </span>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            <input
+              type="text"
+              value={remarksInput}
+              onChange={(e) => setRemarksInput(e.target.value)}
+              placeholder="Optional verification remarks..."
+              className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+            />
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={isReviewPending || approvalStatus === 'APPROVED'}
+                onClick={() => handleReview('APPROVED')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <Check className="w-4 h-4" />
+                <span>{approvalStatus === 'APPROVED' ? 'Approved' : 'Approve'}</span>
+              </button>
+              <button
+                type="button"
+                disabled={isReviewPending || approvalStatus === 'REJECTED'}
+                onClick={() => handleReview('REJECTED')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 disabled:opacity-50 disabled:cursor-not-allowed text-rose-700 text-xs font-bold transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+                <span>{approvalStatus === 'REJECTED' ? 'Rejected' : 'Reject'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Main Details Card */}
       <div className={`bg-white rounded-3xl border ${theme.cardBorder} overflow-hidden`}>
         
@@ -136,19 +216,35 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
         <div className={`bg-gradient-to-r ${theme.bannerGrad} px-6 py-8 text-white relative`}>
           <div className="flex flex-wrap gap-2 mb-4">
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur-md border border-white/10 uppercase tracking-wide">
-              {internship.internship_type} Internship
+              {currentInternship.internship_type} Internship
             </span>
             <span className={`px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md border uppercase tracking-wide ${
-              internship.status === 'Completed' ? 'bg-emerald-500/25 border-emerald-300/30 text-emerald-50' : 'bg-white/20 border-white/20 text-white'
+              currentInternship.status === 'Completed' ? 'bg-emerald-500/25 border-emerald-300/30 text-emerald-50' : 'bg-white/20 border-white/20 text-white'
             }`}>
-              {internship.status}
+              {currentInternship.status}
+            </span>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md border uppercase tracking-wide ${
+              approvalStatus === 'APPROVED'
+                ? 'bg-emerald-500/25 border-emerald-300/40 text-emerald-50'
+                : approvalStatus === 'REJECTED'
+                  ? 'bg-rose-500/25 border-rose-300/40 text-rose-50'
+                  : 'bg-white/15 border-white/20 text-white'
+            }`}>
+              {approvalStatus === 'APPROVED' ? (
+                <CheckCircle2 className="w-3.5 h-3.5" />
+              ) : approvalStatus === 'REJECTED' ? (
+                <XCircle className="w-3.5 h-3.5" />
+              ) : (
+                <Clock className="w-3.5 h-3.5" />
+              )}
+              {approvalStatus === 'APPROVED' ? 'Advisor Approved' : approvalStatus === 'REJECTED' ? 'Advisor Rejected' : 'Pending Approval'}
             </span>
           </div>
           
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{internship.title}</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{currentInternship.title}</h1>
           <div className={`flex items-center gap-2 ${theme.bannerSub} font-medium`}>
             <Building2 className="w-5 h-5" />
-            <span className="text-base sm:text-lg">{internship.organization}</span>
+            <span className="text-base sm:text-lg">{currentInternship.organization}</span>
           </div>
         </div>
 
