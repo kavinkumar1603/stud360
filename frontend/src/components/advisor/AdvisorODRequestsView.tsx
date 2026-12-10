@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ODRequest } from '../../types';
 import { formatDateRange } from '../../utils/validation';
@@ -18,6 +18,10 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
   const { currentAdvisor, odRequests, students, deleteODRequest } = useApp();
   const isTutor = currentAdvisor?.title === 'tutor';
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>(defaultFilter);
+
+  useEffect(() => {
+    setActiveFilter(defaultFilter);
+  }, [defaultFilter]);
   const [activeType, setActiveType] = useState<'ALL' | 'INDIVIDUAL' | 'TEAM'>('ALL');
 
   // New state for AY and Semester filters

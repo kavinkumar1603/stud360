@@ -671,15 +671,29 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
           {/* Right Header Actions: Notification Bell + User Profile Pill */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
-              onClick={() =>
-                handleNavClick(
-                  isAdvisor
-                    ? isTutor
-                      ? 'advisor_leaves'
-                      : 'advisor_requests'
-                    : 'student_requests'
-                )
-              }
+              onClick={() => {
+                if (isAdvisor) {
+                  if (isTutor) {
+                    handleNavClick(
+                      pendingLeaveCount > 0 || pendingODCount === 0
+                        ? 'advisor_leaves'
+                        : 'advisor_requests'
+                    );
+                  } else {
+                    handleNavClick(
+                      pendingODCount > 0 || pendingLeaveCount === 0
+                        ? 'advisor_requests'
+                        : 'advisor_leaves'
+                    );
+                  }
+                } else {
+                  handleNavClick(
+                    studentPendingODs === 0 && upcomingDeadlinesCount > 0
+                      ? 'student_dashboard'
+                      : 'student_requests'
+                  );
+                }
+              }}
               title={
                 isAdvisor
                   ? `${notificationCount} pending approvals`

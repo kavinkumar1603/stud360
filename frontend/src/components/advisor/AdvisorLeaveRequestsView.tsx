@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { LeaveApplication } from '../../types';
 import { Clock, CheckCircle2, FileText, CheckCircle, XCircle, Trash2, Calendar, Briefcase, UserCheck } from 'lucide-react';
@@ -16,6 +16,10 @@ export const AdvisorLeaveRequestsView: React.FC<AdvisorLeaveRequestsViewProps> =
 }) => {
   const { currentAdvisor, leaveApplications, advisors, students, advisorReviewLeave, tutorReviewLeave, deleteLeaveApplication, updateLeaveInformedStatus } = useApp();
   const [activeFilter, setActiveFilter] = useState(defaultFilter);
+
+  useEffect(() => {
+    setActiveFilter(defaultFilter);
+  }, [defaultFilter]);
   const [selectedSem, setSelectedSem] = useState<string>('ALL');
   const [selectedDate, setSelectedDate] = useState<string>('');
 

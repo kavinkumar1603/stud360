@@ -312,78 +312,80 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           </div>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
-          
-          {/* Status Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Status:</span>
-            {(['ALL', 'Ongoing', 'Completed'] as const).map(s => (
-              <button
-                key={s}
-                onClick={() => setStatusFilter(s)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  statusFilter === s
-                    ? 'bg-[#0D9488] text-white font-bold shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-[#EFF9F7] hover:text-[#0F766E]'
-                }`}
-              >
-                {s === 'ALL' ? 'All Status' : s}
-              </button>
-            ))}
-          </div>
-
-          {/* Type Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Type:</span>
-            {(['ALL', 'Internal', 'External'] as const).map(t => (
-              <button
-                key={t}
-                onClick={() => setTypeFilter(t)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  typeFilter === t
-                    ? 'bg-[#0D9488] text-white font-bold shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-[#EFF9F7] hover:text-[#0F766E]'
-                }`}
-              >
-                {t === 'ALL' ? 'All Types' : t}
-              </button>
-            ))}
-          </div>
-
-          {/* Approval Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Approval:</span>
-            {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map(a => (
+        {/* Compact Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          {/* Primary Segmented Approval Bar */}
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFF9F7] border border-[#CBECE6] w-fit overflow-x-auto">
+            {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((a) => (
               <button
                 key={a}
                 onClick={() => setApprovalFilter(a)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   approvalFilter === a
-                    ? 'bg-[#0D9488] text-white font-bold shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-[#EFF9F7] hover:text-[#0F766E]'
+                    ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-[#0F766E]'
                 }`}
               >
-                {a === 'ALL' ? 'All' : a.charAt(0) + a.slice(1).toLowerCase()}
+                {a === 'ALL' ? 'All Approvals' : a.charAt(0) + a.slice(1).toLowerCase()}
               </button>
             ))}
           </div>
 
-          {/* Location Mode Filter */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Mode:</span>
+          {/* Secondary Compact Dropdowns */}
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value as 'ALL' | 'Ongoing' | 'Completed')}
+              aria-label="Filter by status"
+              className="px-3.5 py-2 bg-[#F5FCFB] border border-[#DCEEEB] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488] cursor-pointer"
+            >
+              <option value="ALL">Status: All</option>
+              <option value="Ongoing">Status: Ongoing</option>
+              <option value="Completed">Status: Completed</option>
+            </select>
+
+            <select
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value as 'ALL' | 'Internal' | 'External')}
+              aria-label="Filter by type"
+              className="px-3.5 py-2 bg-[#F5FCFB] border border-[#DCEEEB] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488] cursor-pointer"
+            >
+              <option value="ALL">Type: All</option>
+              <option value="Internal">Type: Internal</option>
+              <option value="External">Type: External</option>
+            </select>
+
             <select
               value={locationTypeFilter}
               onChange={(e) => setLocationTypeFilter(e.target.value)}
-              className="px-3.5 py-1.5 bg-slate-50 border border-slate-200 rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488]"
+              aria-label="Filter by mode"
+              className="px-3.5 py-2 bg-[#F5FCFB] border border-[#DCEEEB] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488] cursor-pointer"
             >
-              <option value="ALL">All Modes</option>
-              <option value="On-site">On-site</option>
-              <option value="Remote">Remote</option>
-              <option value="Hybrid">Hybrid</option>
+              <option value="ALL">Mode: All</option>
+              <option value="On-site">Mode: On-site</option>
+              <option value="Remote">Mode: Remote</option>
+              <option value="Hybrid">Mode: Hybrid</option>
             </select>
-          </div>
 
+            {(statusFilter !== 'ALL' ||
+              typeFilter !== 'ALL' ||
+              approvalFilter !== 'ALL' ||
+              locationTypeFilter !== 'ALL' ||
+              searchQuery) && (
+              <button
+                onClick={() => {
+                  setSearchQuery('');
+                  setStatusFilter('ALL');
+                  setTypeFilter('ALL');
+                  setApprovalFilter('ALL');
+                  setLocationTypeFilter('ALL');
+                }}
+                className="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition-colors cursor-pointer"
+              >
+                Reset
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

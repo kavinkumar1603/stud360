@@ -50,6 +50,10 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
       window.history.replaceState({ tab: activeTab }, '', window.location.href);
 
       const handlePopState = (event: PopStateEvent) => {
+        setSelectedOD(null);
+        setSelectedLeave(null);
+        setSelectedStudent(null);
+        setSelectedInternship(null);
         if (event.state && event.state.tab) {
           setActiveTab(event.state.tab as NavTab);
         }
@@ -91,10 +95,10 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
   const handleTabChange = (tab: NavTab) => {
     setActiveTab(tab);
     setSelectedOD(null);
+    setSelectedLeave(null);
     setSelectedStudent(null);
     setSelectedInternship(null);
     if (typeof window !== 'undefined') {
-      // Use URL constructor to only change search params if we wanted, or just replace state. We'll just pushState.
       window.history.pushState({ tab }, '', window.location.href);
     }
   };
@@ -147,9 +151,9 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
           onOpenApplyLeave={() => setIsApplyLeaveOpen(true)}
           onSelectODRequest={(od) => setSelectedOD(od)}
           onNavigateTab={(tab) => {
-            if (tab === 'requests') setActiveTab('student_requests');
-            if (tab === 'leaves') setActiveTab('student_leaves');
-            if (tab === 'internships') setActiveTab('student_internships');
+            if (tab === 'requests') handleTabChange('student_requests');
+            if (tab === 'leaves') handleTabChange('student_leaves');
+            if (tab === 'internships') handleTabChange('student_internships');
           }}
         />
       ) : activeTab === 'student_requests' ? (
@@ -182,23 +186,23 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
           onSelectInternship={(internship) => setSelectedInternship(internship)}
           onNavigateTab={(tab) => {
             if (tab === 'requests') {
-              setAdvisorReqFilter(currentAdvisor?.title === 'tutor' ? 'APPROVED' : 'PENDING');
-              setActiveTab('advisor_requests');
+              setAdvisorReqFilter('PENDING');
+              handleTabChange('advisor_requests');
             }
             if (tab === 'all_requests') {
-              setAdvisorReqFilter(currentAdvisor?.title === 'tutor' ? 'APPROVED' : 'ALL');
-              setActiveTab('advisor_requests');
+              setAdvisorReqFilter('ALL');
+              handleTabChange('advisor_requests');
             }
             if (tab === 'leaves') {
               setAdvisorReqFilter('PENDING');
-              setActiveTab('advisor_leaves');
+              handleTabChange('advisor_leaves');
             }
             if (tab === 'all_leaves') {
               setAdvisorReqFilter('ALL');
-              setActiveTab('advisor_leaves');
+              handleTabChange('advisor_leaves');
             }
-            if (tab === 'students') setActiveTab('advisor_students');
-            if (tab === 'internships') setActiveTab('advisor_internships');
+            if (tab === 'students') handleTabChange('advisor_students');
+            if (tab === 'internships') handleTabChange('advisor_internships');
           }}
         />
       ) : activeTab === 'advisor_students' && role === 'ADVISOR' ? (
@@ -219,9 +223,9 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
           onOpenApplyLeave={() => setIsApplyLeaveOpen(true)}
           onSelectODRequest={(od) => setSelectedOD(od)}
           onNavigateTab={(tab) => {
-            if (tab === 'requests') setActiveTab('student_requests');
-            if (tab === 'leaves') setActiveTab('student_leaves');
-            if (tab === 'internships') setActiveTab('student_internships');
+            if (tab === 'requests') handleTabChange('student_requests');
+            if (tab === 'leaves') handleTabChange('student_leaves');
+            if (tab === 'internships') handleTabChange('student_internships');
           }}
         />
       )}

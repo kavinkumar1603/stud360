@@ -80,6 +80,27 @@ export const MyStudentsView: React.FC<MyStudentsViewProps> = ({ onSelectStudent 
       })
     : [];
 
+  const handleExportClassCSV = () => {
+    if (!selectedClass || studentsInSelectedClass.length === 0) return;
+    const headers = ['Roll No', 'Name', 'Email', 'Phone', 'Department', 'Semester', 'Class Representative'];
+    const rows = studentsInSelectedClass.map((s) => [
+      `"${s.roll_no || ''}"`,
+      `"${s.name || ''}"`,
+      `"${s.email || ''}"`,
+      `"${s.phone || ''}"`,
+      `"${s.department || ''}"`,
+      `"${s.semester || ''}"`,
+      `"${s.is_representative ? 'Yes' : 'No'}"`
+    ].join(','));
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+    const link = document.createElement('a');
+    link.setAttribute('href', encodeURI(csvContent));
+    link.setAttribute('download', `${selectedClass.name.replace(/\s+/g, '_')}_students.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-6">
       
@@ -106,7 +127,11 @@ export const MyStudentsView: React.FC<MyStudentsViewProps> = ({ onSelectStudent 
 
         <div className="flex flex-wrap items-center gap-2">
           {selectedClass && (
-            <button className="px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer">
+            <button
+              onClick={handleExportClassCSV}
+              disabled={studentsInSelectedClass.length === 0}
+              className="px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+            >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
             </button>
