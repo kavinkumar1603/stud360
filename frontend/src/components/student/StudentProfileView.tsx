@@ -106,8 +106,8 @@ export const StudentProfileView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Cover Banner + Identity Header */}
-      <div className="bg-white border border-[#ECEAF8] rounded-3xl overflow-hidden">
-        <div className="h-24 bg-gradient-to-r from-[#7C69EF] via-[#6C57E8] to-[#5641D6] relative overflow-hidden px-6 flex items-center justify-end">
+      <div className="bg-white border border-[#DCE8FD] rounded-3xl overflow-hidden">
+        <div className="h-24 bg-gradient-to-r from-[#2563EB] via-[#1E56D9] to-[#1E40AF] relative overflow-hidden px-6 flex items-center justify-end">
           <div className="absolute -top-10 -left-10 w-44 h-44 rounded-full bg-white/10 blur-xl" />
           <div className="absolute -bottom-12 right-16 w-52 h-52 rounded-full bg-white/10 blur-xl" />
           <button
@@ -121,8 +121,8 @@ export const StudentProfileView: React.FC = () => {
 
         <div className="px-6 pb-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="w-20 h-20 rounded-3xl bg-white p-1.5 shadow-md border border-[#ECEAF8] shrink-0 -mt-14 relative z-10">
-              <div className="w-full h-full rounded-2xl bg-gradient-to-tr from-[#7C69EF] to-[#634FE2] text-white font-extrabold text-2xl flex items-center justify-center">
+            <div className="w-20 h-20 rounded-3xl bg-white p-1.5 shadow-md border border-[#DCE8FD] shrink-0 -mt-14 relative z-10">
+              <div className="w-full h-full rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] text-white font-extrabold text-2xl flex items-center justify-center">
                 {initials || 'S'}
               </div>
             </div>
@@ -132,11 +132,11 @@ export const StudentProfileView: React.FC = () => {
                 <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                   {currentStudent.name}
                 </h1>
-                <span className="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#F5F4FE] text-[#634FE2] border border-[#DDD6FE]">
+                <span className="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                   Student
                 </span>
                 {currentStudent.is_representative && (
-                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#F5F4FE] text-[#5B45D6] border border-[#DDD6FE]">
+                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                     <Award className="w-3 h-3" />
                     Class Rep
                   </span>
@@ -145,7 +145,7 @@ export const StudentProfileView: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <button
                   onClick={() => handleCopy('Roll Number', currentStudent.roll_no)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-[#F5F4FE] text-slate-700 font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-[#EFF6FF] text-slate-700 font-semibold transition-colors cursor-pointer"
                 >
                   <span>{currentStudent.roll_no}</span>
                   {copiedField === 'Roll Number' ? (
@@ -156,9 +156,9 @@ export const StudentProfileView: React.FC = () => {
                 </button>
                 <button
                   onClick={() => handleCopy('Email', currentStudent.email)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-[#F5F4FE] text-slate-600 font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-[#EFF6FF] text-slate-600 font-medium transition-colors cursor-pointer"
                 >
-                  <Mail className="w-3 h-3 text-[#7C69EF]" />
+                  <Mail className="w-3 h-3 text-[#2563EB]" />
                   <span>{currentStudent.email}</span>
                   {copiedField === 'Email' ? (
                     <Check className="w-3 h-3 text-emerald-600" />
@@ -170,7 +170,7 @@ export const StudentProfileView: React.FC = () => {
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5F4FE] border border-[#E6E3FC] text-xs font-semibold text-[#5B45D6] self-start sm:self-end">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] self-start sm:self-end">
             <Calendar className="w-3.5 h-3.5" />
             <span>
               AY {academicYear} • {semester}
@@ -184,9 +184,9 @@ export const StudentProfileView: React.FC = () => {
         {/* Left Column (5 cols): Academic Details & Portfolio Snapshot */}
         <div className="lg:col-span-5 space-y-6">
           {/* Academic Details Card */}
-          <div className="bg-white border border-[#ECEAF8] rounded-3xl p-6 space-y-4">
+          <div className="bg-white border border-[#DCE8FD] rounded-3xl p-6 space-y-4">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-              <GraduationCap className="w-4 h-4 text-[#7C69EF]" />
+              <GraduationCap className="w-4 h-4 text-[#2563EB]" />
               Academic Profile
             </h3>
 
@@ -204,7 +204,7 @@ export const StudentProfileView: React.FC = () => {
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
                 <span className="text-slate-500">Faculty Advisor</span>
-                <span className="font-bold text-[#634FE2] flex items-center gap-1">
+                <span className="font-bold text-[#1D4ED8] flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   {advisor ? advisor.name : 'Unassigned'}
                 </span>
@@ -220,7 +220,7 @@ export const StudentProfileView: React.FC = () => {
                   <span className="text-slate-500">Contact Number</span>
                   <button
                     onClick={() => handleCopy('Phone', currentStudent.phone || '')}
-                    className="font-bold text-slate-800 hover:text-[#7C69EF] inline-flex items-center gap-1 cursor-pointer"
+                    className="font-bold text-slate-800 hover:text-[#2563EB] inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Phone className="w-3 h-3 text-slate-400" />
                     {currentStudent.phone}
@@ -231,43 +231,43 @@ export const StudentProfileView: React.FC = () => {
           </div>
 
           {/* Live Portfolio Snapshot */}
-          <div className="bg-white border border-[#ECEAF8] rounded-3xl p-6 space-y-5">
+          <div className="bg-white border border-[#DCE8FD] rounded-3xl p-6 space-y-5">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#7C69EF]" />
+              <FileText className="w-4 h-4 text-[#2563EB]" />
               Academic Activity Snapshot
             </h3>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-2xl bg-[#F5F4FE] border border-[#E6E3FC]">
-                <p className="text-[11px] font-bold text-[#634FE2] uppercase tracking-wider">OD Requests</p>
+              <div className="p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE]">
+                <p className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider">OD Requests</p>
                 <p className="text-2xl font-extrabold text-slate-900 mt-1">{myODs.length}</p>
-                <p className="text-[11px] text-[#7C69EF] font-medium">{myApprovedODs.length} approved</p>
+                <p className="text-[11px] text-[#2563EB] font-medium">{myApprovedODs.length} approved</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAF9FF] border border-[#ECEAF8]">
-                <p className="text-[11px] font-bold text-[#634FE2] uppercase tracking-wider">Leaves</p>
+              <div className="p-3.5 rounded-2xl bg-[#F7FAFF] border border-[#DCE8FD]">
+                <p className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider">Leaves</p>
                 <p className="text-2xl font-extrabold text-slate-900 mt-1">{myLeaves.length}</p>
                 <p className="text-[11px] text-slate-500 font-medium">submitted</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#FAF9FF] border border-[#ECEAF8]">
-                <p className="text-[11px] font-bold text-[#634FE2] uppercase tracking-wider">Internships</p>
+              <div className="p-3.5 rounded-2xl bg-[#F7FAFF] border border-[#DCE8FD]">
+                <p className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider">Internships</p>
                 <p className="text-2xl font-extrabold text-slate-900 mt-1">{myInternships.length}</p>
                 <p className="text-[11px] text-slate-500 font-medium">logged</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#F5F4FE] border border-[#E6E3FC]">
-                <p className="text-[11px] font-bold text-[#634FE2] uppercase tracking-wider">Proofs</p>
+              <div className="p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE]">
+                <p className="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider">Proofs</p>
                 <p className="text-2xl font-extrabold text-slate-900 mt-1">{myVerifiedProofs.length}</p>
-                <p className="text-[11px] text-[#7C69EF] font-medium">verified</p>
+                <p className="text-[11px] text-[#2563EB] font-medium">verified</p>
               </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between text-xs mb-1.5">
                 <span className="font-semibold text-slate-700">OD Approval Rate</span>
-                <span className="font-bold text-[#634FE2]">{approvalRate}%</span>
+                <span className="font-bold text-[#1D4ED8]">{approvalRate}%</span>
               </div>
-              <div className="w-full h-4 rounded-full bg-[#EFEFFE] p-0.5 overflow-hidden">
+              <div className="w-full h-4 rounded-full bg-[#EFF6FF] p-0.5 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#7C69EF] to-[#634FE2] transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] transition-all duration-500"
                   style={{ width: `${Math.max(approvalRate, 8)}%` }}
                 />
               </div>
@@ -278,13 +278,13 @@ export const StudentProfileView: React.FC = () => {
         {/* Right Column (7 cols): Tabbed Security, Preferences & Activity */}
         <div className="lg:col-span-7 space-y-5">
           {/* Pill Tab Bar */}
-          <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-[#F5F4FE] border border-[#E6E3FC]">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE]">
             <button
               onClick={() => setActiveTab('activity')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'activity'
-                  ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-[#5B45D6]'
+                  ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-[#1D4ED8]'
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
@@ -294,8 +294,8 @@ export const StudentProfileView: React.FC = () => {
               onClick={() => setActiveTab('security')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'security'
-                  ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-[#5B45D6]'
+                  ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-[#1D4ED8]'
               }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
@@ -308,7 +308,7 @@ export const StudentProfileView: React.FC = () => {
             <div className="space-y-4">
               <ChangePasswordForm />
 
-              <div className="bg-white border border-[#ECEAF8] rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white border border-[#DCE8FD] rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h4 className="text-sm font-bold text-slate-900">Active Session</h4>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -328,7 +328,7 @@ export const StudentProfileView: React.FC = () => {
 
           {/* Tab 2: Recent Activity */}
           {activeTab === 'activity' && (
-            <div className="bg-white border border-[#ECEAF8] rounded-3xl p-6 space-y-4">
+            <div className="bg-white border border-[#DCE8FD] rounded-3xl p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-900">Recent Portal Activity</h3>
                 <span className="text-xs font-semibold text-slate-400">Latest 5 records</span>
@@ -343,10 +343,10 @@ export const StudentProfileView: React.FC = () => {
                   {recentFeed.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF9FF] border border-[#ECEAF8]"
+                      className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F7FAFF] border border-[#DCE8FD]"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-9 h-9 rounded-xl bg-white border border-[#E6E3FC] text-[#7C69EF] flex items-center justify-center shrink-0">
+                        <span className="w-9 h-9 rounded-xl bg-white border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
                           {item.type === 'Internship' ? (
                             <Briefcase className="w-4 h-4" />
                           ) : item.status === 'APPROVED' ? (

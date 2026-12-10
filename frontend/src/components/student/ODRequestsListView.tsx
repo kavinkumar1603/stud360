@@ -29,16 +29,21 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
   onSelectODRequest,
   onOpenApplyOD
 }) => {
-  const { currentStudent, academicYear: globalAY, semester: globalSem, odRequests } = useApp();
+  const {
+    currentStudent,
+    academicYear: globalAY,
+    setAcademicYear: setGlobalAY,
+    semester: globalSem,
+    setSemester: setGlobalSem,
+    scopedODRequests
+  } = useApp();
 
   const [activeTabFilter, setActiveTabFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<'ALL' | 'Internal' | 'External'>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedAY, setSelectedAY] = useState<string>('2026-2027');
-  const [selectedSem, setSelectedSem] = useState<string>('Semester 5');
 
-  // Filter requests for current student
-  const myODs = odRequests.filter(
+  // Filter requests for current student + active AY & Semester
+  const myODs = scopedODRequests.filter(
     (od) =>
       od.student_id === currentStudent.id || od.team_members.some((m) => m.student_id === currentStudent.id)
   );
@@ -120,7 +125,7 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
         <button
           id="btn-od-list-new-request"
           onClick={onOpenApplyOD}
-          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 text-white text-xs font-semibold transition-all shadow-md shadow-violet-500/20 flex items-center gap-2 cursor-pointer self-start sm:self-auto"
+          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:opacity-95 text-white text-xs font-semibold transition-all shadow-md shadow-blue-500/20 flex items-center gap-2 cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Request</span>
@@ -128,7 +133,7 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
       </div>
 
       {/* Filter Box */}
-      <div className="bg-white border border-[#ECEAF8] rounded-3xl p-5 space-y-4">
+      <div className="bg-white border border-[#DCE8FD] rounded-3xl p-5 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           
           {/* Search bar */}
@@ -140,16 +145,18 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by event name, location, or ID..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#7C69EF]/20 focus:border-[#7C69EF] font-medium"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] font-medium"
             />
           </div>
 
           {/* Academic Year Select */}
           <select
-            value={selectedAY}
-            onChange={(e) => setSelectedAY(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#7C69EF] cursor-pointer"
+            value={globalAY}
+            onChange={(e) => setGlobalAY(e.target.value)}
+            className="w-full px-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#2563EB] cursor-pointer"
           >
+            <option value="ALL">All Academic Years</option>
+            <option value="2025-2026">Academic Year: 2025-26</option>
             <option value="2026-2027">Academic Year: 2026-27</option>
             <option value="2027-2028">Academic Year: 2027-28</option>
             <option value="2028-2029">Academic Year: 2028-29</option>
@@ -158,10 +165,11 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
 
           {/* Semester Select */}
           <select
-            value={selectedSem}
-            onChange={(e) => setSelectedSem(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#7C69EF] cursor-pointer"
+            value={globalSem}
+            onChange={(e) => setGlobalSem(e.target.value)}
+            className="w-full px-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#2563EB] cursor-pointer"
           >
+            <option value="ALL">All Semesters</option>
             <option value="Semester 1">Semester 1</option>
             <option value="Semester 2">Semester 2</option>
             <option value="Semester 3">Semester 3</option>
@@ -181,8 +189,8 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
             onClick={() => setActiveTabFilter('ALL')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTabFilter === 'ALL'
-                ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                : 'bg-[#F5F4FE] text-slate-600 hover:text-[#5B45D6]'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                : 'bg-[#EFF6FF] text-slate-600 hover:text-[#1D4ED8]'
             }`}
           >
             All ({countAll})
@@ -193,8 +201,8 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
             onClick={() => setActiveTabFilter('PENDING')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTabFilter === 'PENDING'
-                ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                : 'bg-[#F5F4FE] text-slate-600 hover:text-[#5B45D6]'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                : 'bg-[#EFF6FF] text-slate-600 hover:text-[#1D4ED8]'
             }`}
           >
             Pending ({countPending})
@@ -205,8 +213,8 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
             onClick={() => setActiveTabFilter('APPROVED')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTabFilter === 'APPROVED'
-                ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                : 'bg-[#F5F4FE] text-slate-600 hover:text-[#5B45D6]'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                : 'bg-[#EFF6FF] text-slate-600 hover:text-[#1D4ED8]'
             }`}
           >
             Approved ({countApproved})
@@ -217,8 +225,8 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
             onClick={() => setActiveTabFilter('REJECTED')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTabFilter === 'REJECTED'
-                ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                : 'bg-[#F5F4FE] text-slate-600 hover:text-[#5B45D6]'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                : 'bg-[#EFF6FF] text-slate-600 hover:text-[#1D4ED8]'
             }`}
           >
             Rejected ({countRejected})
@@ -232,8 +240,8 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
             onClick={() => setCategoryFilter(categoryFilter === 'Internal' ? 'ALL' : 'Internal')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
               categoryFilter === 'Internal'
-                ? 'bg-[#634FE2] text-white shadow-xs'
-                : 'bg-[#F5F4FE] text-[#634FE2] hover:bg-[#EAE7FD] border border-[#DDD6FE]'
+                ? 'bg-[#1D4ED8] text-white shadow-xs'
+                : 'bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#E0ECFF] border border-[#BFDBFE]'
             }`}
           >
             <Building2 className="w-3 h-3" />
@@ -245,8 +253,8 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
             onClick={() => setCategoryFilter(categoryFilter === 'External' ? 'ALL' : 'External')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
               categoryFilter === 'External'
-                ? 'bg-[#7C69EF] text-white shadow-xs'
-                : 'bg-[#F5F4FE] text-[#7C69EF] hover:bg-[#EAE7FD] border border-[#DDD6FE]'
+                ? 'bg-[#2563EB] text-white shadow-xs'
+                : 'bg-[#EFF6FF] text-[#2563EB] hover:bg-[#E0ECFF] border border-[#BFDBFE]'
             }`}
           >
             <Globe className="w-3 h-3" />
@@ -256,14 +264,14 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
       </div>
 
       {/* OD Requests Data Table */}
-      <div className="bg-white border border-[#ECEAF8] rounded-3xl overflow-hidden">
+      <div className="bg-white border border-[#DCE8FD] rounded-3xl overflow-hidden">
         
         {filteredODs.length === 0 ? (
           <div className="p-12 text-center space-y-3">
             <p className="text-xs text-slate-500 font-medium">No OD requests found matching this tab filter.</p>
             <button
               onClick={onOpenApplyOD}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white text-xs font-semibold hover:opacity-95 cursor-pointer shadow-md shadow-violet-500/20"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white text-xs font-semibold hover:opacity-95 cursor-pointer shadow-md shadow-blue-500/20"
             >
               <Plus className="w-3.5 h-3.5" /> Apply for New OD
             </button>
@@ -272,7 +280,7 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
           <div className="overflow-x-auto p-2">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F5F4FE] text-[10px] uppercase font-bold text-[#6E63B5] tracking-wider">
+                <tr className="bg-[#EFF6FF] text-[10px] uppercase font-bold text-[#1E40AF] tracking-wider">
                   <th className="py-3 px-5 rounded-l-xl">Type</th>
                   <th className="py-3 px-5">Event Details</th>
                   <th className="py-3 px-5">Date Range</th>
@@ -290,7 +298,7 @@ export const ODRequestsListView: React.FC<ODRequestsListViewProps> = ({
                     <tr
                       key={od.id}
                       onClick={() => onSelectODRequest(od)}
-                      className="hover:bg-[#FAF9FF] transition-colors cursor-pointer"
+                      className="hover:bg-[#F7FAFF] transition-colors cursor-pointer"
                     >
                       {/* TYPE */}
                       <td className="py-4 px-6">

@@ -112,7 +112,7 @@ export const LoginPage: React.FC = () => {
       <div className="w-full flex flex-col items-center justify-center p-6 sm:p-10 relative">
 
         {/* Ambient wash: soft FinSet lavender tint */}
-        <div className="absolute inset-x-0 top-0 h-[42vh] bg-gradient-to-b from-[#ECE9FD]/90 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-[42vh] bg-gradient-to-b from-[#DBEAFE]/90 to-transparent pointer-events-none" />
 
         <div className="w-full max-w-[26rem] relative z-10 animate-rise">
 
@@ -125,7 +125,7 @@ export const LoginPage: React.FC = () => {
               </div>
               <div className="text-left leading-tight">
                 <h1 className="text-lg font-extrabold tracking-tight text-slate-900">Stud360</h1>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#7C69EF]">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#2563EB]">
                   Academic OD Portal
                 </p>
               </div>
@@ -165,7 +165,7 @@ export const LoginPage: React.FC = () => {
                   Roll Number or Email
                 </label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#7C69EF] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2563EB] transition-colors">
                     <IdCard className="w-4.5 h-4.5" />
                   </div>
                   <input
@@ -182,7 +182,7 @@ export const LoginPage: React.FC = () => {
                       if (errorMessage) setErrorMessage('');
                     }}
                     placeholder="username"
-                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200/80 rounded-2xl text-sm font-medium text-slate-900 placeholder:text-slate-400 placeholder:font-normal hover:border-slate-300 focus:bg-white focus:border-[#7C69EF] focus:ring-4 focus:ring-[#7C69EF]/10 transition-all outline-none"
+                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200/80 rounded-2xl text-sm font-medium text-slate-900 placeholder:text-slate-400 placeholder:font-normal hover:border-slate-300 focus:bg-white focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 transition-all outline-none"
                   />
                 </div>
               </div>
@@ -198,7 +198,7 @@ export const LoginPage: React.FC = () => {
                   </label>
                 </div>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#7C69EF] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2563EB] transition-colors">
                     <Lock className="w-4.5 h-4.5" />
                   </div>
                   <input
@@ -213,7 +213,7 @@ export const LoginPage: React.FC = () => {
                       if (errorMessage) setErrorMessage('');
                     }}
                     placeholder="password"
-                    className="block w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-200/80 rounded-2xl text-sm font-medium text-slate-900 placeholder:text-slate-400 placeholder:font-normal hover:border-slate-300 focus:bg-white focus:border-[#7C69EF] focus:ring-4 focus:ring-[#7C69EF]/10 transition-all outline-none"
+                    className="block w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-200/80 rounded-2xl text-sm font-medium text-slate-900 placeholder:text-slate-400 placeholder:font-normal hover:border-slate-300 focus:bg-white focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 transition-all outline-none"
                   />
                   <button
                     type="button"
@@ -231,7 +231,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-[#7C69EF]/20 active:scale-[0.985] transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100 shadow-md shadow-violet-500/25 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-[#2563EB]/20 active:scale-[0.985] transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100 shadow-md shadow-blue-500/25 cursor-pointer"
               >
                 {isLoading ? (
                   <>

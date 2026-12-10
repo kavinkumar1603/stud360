@@ -15,7 +15,16 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
   onSelectODRequest,
   defaultFilter = 'PENDING'
 }) => {
-  const { currentAdvisor, odRequests, students, deleteODRequest } = useApp();
+  const {
+    currentAdvisor,
+    scopedODRequests,
+    students,
+    deleteODRequest,
+    academicYear: globalAY,
+    setAcademicYear: setGlobalAY,
+    semester: globalSem,
+    setSemester: setGlobalSem
+  } = useApp();
   const isTutor = currentAdvisor?.title === 'tutor';
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>(defaultFilter);
 
@@ -24,9 +33,11 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
   }, [defaultFilter]);
   const [activeType, setActiveType] = useState<'ALL' | 'INDIVIDUAL' | 'TEAM'>('ALL');
 
-  // New state for AY and Semester filters
-  const [selectedAY, setSelectedAY] = useState<string>('ALL');
-  const [selectedSem, setSelectedSem] = useState<string>('ALL');
+  // Synced with global Academic Year and Semester context
+  const selectedAY = globalAY;
+  const setSelectedAY = setGlobalAY;
+  const selectedSem = globalSem;
+  const setSelectedSem = setGlobalSem;
 
   // Check if a student belongs to the tutor's cohort/batch
   const isBatchStudent = (studentId: string, studentRoll?: string) => {
@@ -41,15 +52,13 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
     return false;
   };
 
-  // All OD requests are visible to both advisors and tutors
-  const allRequests = odRequests || [];
+  // All OD requests scoped to active AY & Semester
+  const allRequests = scopedODRequests || [];
 
   const displayedRequests = allRequests.filter(od => {
     if (activeFilter !== 'ALL' && od.advisor_status !== activeFilter) return false;
     if (activeType === 'INDIVIDUAL' && od.request_type === 'Team') return false;
     if (activeType === 'TEAM' && od.request_type !== 'Team') return false;
-    if (selectedAY !== 'ALL' && od.academic_year !== selectedAY) return false;
-    if (selectedSem !== 'ALL' && od.semester !== selectedSem) return false;
     return true;
   });
 

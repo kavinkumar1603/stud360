@@ -36,9 +36,9 @@ export const RepresentativeDashboardView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-24">
       {/* Header */}
-      <div className="bg-white p-6 rounded-3xl border border-[#ECEAF8]">
+      <div className="bg-white p-6 rounded-3xl border border-[#DCE8FD]">
         <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-          <span className="w-9 h-9 rounded-2xl bg-[#F5F4FE] text-[#7C69EF] flex items-center justify-center">
+          <span className="w-9 h-9 rounded-2xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
             <Users className="w-4 h-4" />
           </span>
           Class Representative Dashboard
@@ -50,8 +50,8 @@ export const RepresentativeDashboardView: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#F5F4FE] text-[#7C69EF] flex items-center justify-center shrink-0">
+        <div className="bg-white p-5 rounded-3xl border border-[#DCE8FD] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
             <Users className="w-5 h-5" />
           </div>
           <div>
@@ -60,8 +60,8 @@ export const RepresentativeDashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#EFEFFE] text-[#634FE2] flex items-center justify-center shrink-0">
+        <div className="bg-white p-5 rounded-3xl border border-[#DCE8FD] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center shrink-0">
             <FileText className="w-5 h-5" />
           </div>
           <div>
@@ -70,7 +70,7 @@ export const RepresentativeDashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
+        <div className="bg-white p-5 rounded-3xl border border-[#DCE8FD] flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <CheckCircle className="w-5 h-5" />
           </div>
@@ -80,7 +80,7 @@ export const RepresentativeDashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
+        <div className="bg-white p-5 rounded-3xl border border-[#DCE8FD] flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
             <Clock className="w-5 h-5" />
           </div>
@@ -92,16 +92,16 @@ export const RepresentativeDashboardView: React.FC = () => {
       </div>
 
       {/* Leave List */}
-      <div className="bg-white border border-[#ECEAF8] rounded-3xl overflow-hidden">
+      <div className="bg-white border border-[#DCE8FD] rounded-3xl overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h3 className="text-base font-bold text-slate-900">Leave Applications</h3>
-          <div className="inline-flex bg-[#F5F4FE] border border-[#E6E3FC] p-1 rounded-full">
+          <div className="inline-flex bg-[#EFF6FF] border border-[#DBEAFE] p-1 rounded-full">
             {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map(f => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
                 className={`px-4 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-                  filter === f ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs' : 'text-slate-600 hover:text-[#5B45D6]'
+                  filter === f ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs' : 'text-slate-600 hover:text-[#1D4ED8]'
                 }`}
               >
                 {f}
@@ -111,7 +111,7 @@ export const RepresentativeDashboardView: React.FC = () => {
         </div>
         <div className="overflow-x-auto p-2">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-[#F5F4FE] text-[#6E63B5] font-bold uppercase text-[10px] tracking-wider">
+            <thead className="bg-[#EFF6FF] text-[#1E40AF] font-bold uppercase text-[10px] tracking-wider">
               <tr>
                 <th className="px-5 py-3 rounded-l-xl">Student</th>
                 <th className="px-5 py-3">Leave Type</th>

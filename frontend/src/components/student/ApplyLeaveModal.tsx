@@ -10,12 +10,14 @@ interface ApplyLeaveModalProps {
 }
 
 export const ApplyLeaveModal: React.FC<ApplyLeaveModalProps> = ({ isOpen, onClose, onSubmitted }) => {
-  const { addLeaveApplication, currentStudent, advisors } = useApp();
+  const { addLeaveApplication, currentStudent, advisors, semester: activeSemester } = useApp();
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const [leaveType, setLeaveType] = useState<LeaveType>('Personal');
   const [scholarType, setScholarType] = useState<ScholarType>('Day Scholar');
-  const [semester, setSemester] = useState<Semester>(currentStudent?.semester || 'Semester 5');
+  const [semester, setSemester] = useState<Semester>(
+    activeSemester && activeSemester !== 'ALL' ? activeSemester : currentStudent?.semester || 'Semester 6'
+  );
   
   const [isMultiDay, setIsMultiDay] = useState(false);
   const [fromDate, setFromDate] = useState('');
@@ -92,12 +94,12 @@ export const ApplyLeaveModal: React.FC<ApplyLeaveModalProps> = ({ isOpen, onClos
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-white rounded-3xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col my-auto border border-[#ECEAF8]">
+      <div className="bg-white rounded-3xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col my-auto border border-[#DCE8FD]">
         
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#F5F4FE] rounded-2xl flex items-center justify-center text-[#7C69EF]">
+            <div className="w-10 h-10 bg-[#EFF6FF] rounded-2xl flex items-center justify-center text-[#2563EB]">
               <Briefcase className="w-5 h-5" />
             </div>
             <div>
@@ -120,19 +122,19 @@ export const ApplyLeaveModal: React.FC<ApplyLeaveModalProps> = ({ isOpen, onClos
             <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-6">
               
               {/* Tutor & Advisor Info Banner */}
-              <div className="bg-[#F5F4FE] border border-[#E6E3FC] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="bg-[#EFF6FF] border border-[#DBEAFE] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-white text-[#7C69EF] border border-[#E6E3FC]">
+                  <div className="p-2 rounded-xl bg-white text-[#2563EB] border border-[#DBEAFE]">
                     <UserCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C69EF] block">Assigned Tutor</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB] block">Assigned Tutor</span>
                     <span className="font-bold text-slate-900 text-sm">{assignedTutor?.name || 'Tutor Assigned'}</span>
                   </div>
                 </div>
                 {assignedAdvisor && (
-                  <div className="sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-[#E6E3FC]">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#634FE2] block">Faculty Advisor</span>
+                  <div className="sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-[#DBEAFE]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8] block">Faculty Advisor</span>
                     <span className="font-bold text-slate-900 text-sm">{assignedAdvisor.name}</span>
                   </div>
                 )}
@@ -141,18 +143,18 @@ export const ApplyLeaveModal: React.FC<ApplyLeaveModalProps> = ({ isOpen, onClos
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Leave Type <span className="text-red-500">*</span></label>
-                  <div className="flex bg-[#F5F4FE] p-1 rounded-full border border-[#E6E3FC]">
+                  <div className="flex bg-[#EFF6FF] p-1 rounded-full border border-[#DBEAFE]">
                     <button
                       type="button"
                       onClick={() => setLeaveType('Personal')}
-                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${leaveType === 'Personal' ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs' : 'text-slate-600 hover:text-[#5B45D6]'}`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${leaveType === 'Personal' ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs' : 'text-slate-600 hover:text-[#1D4ED8]'}`}
                     >
                       Personal
                     </button>
                     <button
                       type="button"
                       onClick={() => setLeaveType('Medical')}
-                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${leaveType === 'Medical' ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs' : 'text-slate-600 hover:text-[#5B45D6]'}`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${leaveType === 'Medical' ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs' : 'text-slate-600 hover:text-[#1D4ED8]'}`}
                     >
                       Medical
                     </button>
@@ -161,18 +163,18 @@ export const ApplyLeaveModal: React.FC<ApplyLeaveModalProps> = ({ isOpen, onClos
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Scholar Type <span className="text-red-500">*</span></label>
-                  <div className="flex bg-[#F5F4FE] p-1 rounded-full border border-[#E6E3FC]">
+                  <div className="flex bg-[#EFF6FF] p-1 rounded-full border border-[#DBEAFE]">
                     <button
                       type="button"
                       onClick={() => setScholarType('Day Scholar')}
-                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${scholarType === 'Day Scholar' ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs' : 'text-slate-600 hover:text-[#5B45D6]'}`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${scholarType === 'Day Scholar' ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs' : 'text-slate-600 hover:text-[#1D4ED8]'}`}
                     >
                       Day Scholar
                     </button>
                     <button
                       type="button"
                       onClick={() => setScholarType('Hosteller')}
-                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${scholarType === 'Hosteller' ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs' : 'text-slate-600 hover:text-[#5B45D6]'}`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-full transition-all cursor-pointer ${scholarType === 'Hosteller' ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs' : 'text-slate-600 hover:text-[#1D4ED8]'}`}
                     >
                       Hosteller
                     </button>
@@ -291,7 +293,7 @@ export const ApplyLeaveModal: React.FC<ApplyLeaveModalProps> = ({ isOpen, onClos
             form="apply-leave-form"
             type="submit"
             disabled={isSubmitting}
-            className="px-6 py-2.5 bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 text-white text-xs font-bold rounded-full shadow-md shadow-violet-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
+            className="px-6 py-2.5 bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:opacity-95 text-white text-xs font-bold rounded-full shadow-md shadow-blue-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
           >
             {isSubmitting ? (
               <>

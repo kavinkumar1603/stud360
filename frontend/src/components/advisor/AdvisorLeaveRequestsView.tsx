@@ -14,13 +14,25 @@ export const AdvisorLeaveRequestsView: React.FC<AdvisorLeaveRequestsViewProps> =
   onSelectLeaveRequest,
   defaultFilter = 'PENDING'
 }) => {
-  const { currentAdvisor, leaveApplications, advisors, students, advisorReviewLeave, tutorReviewLeave, deleteLeaveApplication, updateLeaveInformedStatus } = useApp();
+  const {
+    currentAdvisor,
+    scopedLeaveApplications,
+    advisors,
+    students,
+    advisorReviewLeave,
+    tutorReviewLeave,
+    deleteLeaveApplication,
+    updateLeaveInformedStatus,
+    semester: globalSem,
+    setSemester: setGlobalSem
+  } = useApp();
   const [activeFilter, setActiveFilter] = useState(defaultFilter);
 
   useEffect(() => {
     setActiveFilter(defaultFilter);
   }, [defaultFilter]);
-  const [selectedSem, setSelectedSem] = useState<string>('ALL');
+  const selectedSem = globalSem;
+  const setSelectedSem = setGlobalSem;
   const [selectedDate, setSelectedDate] = useState<string>('');
 
   const isBatchStudent = (studentId?: string, studentRoll?: string) => {
@@ -35,7 +47,7 @@ export const AdvisorLeaveRequestsView: React.FC<AdvisorLeaveRequestsViewProps> =
     return false;
   };
 
-  const allLeaveRequests = leaveApplications?.filter(
+  const allLeaveRequests = scopedLeaveApplications?.filter(
     (l) => l.advisor_id === currentAdvisor?.id || l.tutor_id === currentAdvisor?.id || isBatchStudent(l.student_id, l.student_roll)
   ) || [];
 
@@ -85,7 +97,6 @@ export const AdvisorLeaveRequestsView: React.FC<AdvisorLeaveRequestsViewProps> =
   const displayedLeaves = allLeaveRequests.filter(l => {
     const relevantStatus = getRelevantStatus(l);
     if (activeFilter !== 'ALL' && relevantStatus !== activeFilter) return false;
-    if (selectedSem !== 'ALL' && l.semester !== selectedSem) return false;
     
     // Date wise filter
     if (selectedDate) {

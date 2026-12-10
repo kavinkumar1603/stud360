@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { SEMESTERS } from '../utils/academicTerms';
 import {
   GraduationCap,
   LayoutDashboard,
@@ -51,6 +52,8 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
     logout,
     academicYear,
     semester,
+    setSemester,
+    activeTermRange,
     currentStudent,
     currentAdvisor,
     students,
@@ -86,20 +89,20 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
         bellDot: 'bg-rose-500'
       }
     : {
-        sidebarBg: 'bg-[#F5F4FE]',
-        sidebarBorder: 'border-[#E6E3FC]',
+        sidebarBg: 'bg-[#EFF6FF]',
+        sidebarBorder: 'border-[#DBEAFE]',
         brandBg: 'bg-[#18181B]',
-        brandSubtitle: 'text-[#7C69EF]',
+        brandSubtitle: 'text-[#2563EB]',
         activePill:
-          'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-md shadow-violet-500/25 font-semibold',
+          'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-md shadow-blue-500/25 font-semibold',
         inactiveItem:
-          'text-slate-600 hover:bg-[#EAE7FD] hover:text-[#4F3CC9]',
+          'text-slate-600 hover:bg-[#E0ECFF] hover:text-[#1E3A8A]',
         inactiveIcon: 'text-slate-500',
         badgeActive: 'bg-white/20 text-white',
-        badgeInactive: 'bg-[#E8E4FC] text-[#5B45D6]',
-        avatarBg: 'bg-[#7C69EF]',
-        modePillBg: 'bg-[#EAE7FD] border-[#DDD8FB]',
-        modePillActive: 'bg-[#7C69EF] text-white shadow-sm',
+        badgeInactive: 'bg-[#E8E4FC] text-[#1D4ED8]',
+        avatarBg: 'bg-[#2563EB]',
+        modePillBg: 'bg-[#E0ECFF] border-[#DDD8FB]',
+        modePillActive: 'bg-[#2563EB] text-white shadow-sm',
         bellDot: 'bg-rose-500'
       };
 
@@ -636,9 +639,19 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
                   </>
                 )}
               </span>
-              <span className="px-2.5 py-1 text-[11px] font-semibold text-slate-500">
-                {semester}
-              </span>
+              <select
+                value={semester}
+                onChange={(e) => setSemester(e.target.value)}
+                aria-label="Select semester"
+                className="px-2 py-1 text-[11px] font-semibold text-slate-600 bg-transparent focus:outline-none cursor-pointer"
+              >
+                <option value="ALL">All Semesters</option>
+                {SEMESTERS.map((sem) => (
+                  <option key={sem} value={sem}>
+                    {sem}
+                  </option>
+                ))}
+              </select>
             </div>
           )}
         </div>
@@ -662,8 +675,12 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               </h2>
               <p className="text-xs text-slate-400 font-medium truncate">
                 {isAdvisor
-                  ? `Manage your ${isTutor ? 'batch' : 'cohort'} approvals and student records • AY ${academicYear}`
-                  : `Track your OD requests, leaves, and internships • AY ${academicYear}`}
+                  ? `Manage your ${isTutor ? 'batch' : 'cohort'} approvals • AY ${academicYear} • ${
+                      semester === 'ALL' ? 'All Semesters' : `${semester} (${activeTermRange.label})`
+                    }`
+                  : `Track your OD requests, leaves & internships • AY ${academicYear} • ${
+                      semester === 'ALL' ? 'All Semesters' : `${semester} (${activeTermRange.label})`
+                    }`}
               </p>
             </div>
           </div>

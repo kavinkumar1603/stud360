@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { ACADEMIC_YEARS, SEMESTERS } from '../../utils/academicTerms';
 import {
   Clock,
   FileText,
@@ -39,11 +40,14 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
     currentAdvisor,
     students,
     advisors,
-    odRequests,
-    leaveApplications,
-    internships,
+    scopedODRequests,
+    scopedLeaveApplications,
+    scopedInternships,
     academicYear,
-    semester
+    setAcademicYear,
+    semester,
+    setSemester,
+    activeTermRange
   } = useApp();
 
   const isTutor = currentAdvisor?.title === 'tutor';
@@ -116,13 +120,13 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
     return null;
   };
 
-  // OD metrics
-  const cohortODs = odRequests || [];
+  // OD metrics (scoped to active AY & Semester)
+  const cohortODs = scopedODRequests || [];
   const pendingODs = cohortODs.filter((od) => od.advisor_status === 'PENDING');
   const approvedODs = cohortODs.filter((od) => od.advisor_status === 'APPROVED');
 
-  // Leave metrics
-  const cohortLeaves = (leaveApplications || []).filter(
+  // Leave metrics (scoped to active AY & Semester)
+  const cohortLeaves = (scopedLeaveApplications || []).filter(
     (l) =>
       l.advisor_id === currentAdvisor?.id ||
       l.tutor_id === currentAdvisor?.id ||
@@ -157,7 +161,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
     }
     return false;
   };
-  const cohortInternships = (internships || []).filter(isCohortInternship);
+  const cohortInternships = (scopedInternships || []).filter(isCohortInternship);
   const ongoingInternships = cohortInternships.filter((i) => i.status === 'Ongoing');
   const completedInternships = cohortInternships.filter((i) => i.status === 'Completed');
 
@@ -230,11 +234,40 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
       {/* Sub-header Toolbar (FinSet style in Teal) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200/90 bg-white text-xs font-semibold text-slate-700">
-            <Calendar className="w-3.5 h-3.5 text-[#0D9488]" />
-            <span>
-              AY {academicYear} • {semester}
-            </span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200/90 bg-white text-xs font-semibold text-slate-700">
+            <Calendar className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+            <select
+              value={academicYear}
+              onChange={(e) => setAcademicYear(e.target.value)}
+              aria-label="Academic Year"
+              className="bg-transparent font-semibold text-slate-800 focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Years</option>
+              {ACADEMIC_YEARS.map((ay) => (
+                <option key={ay} value={ay}>
+                  AY {ay}
+                </option>
+              ))}
+            </select>
+            <span className="text-slate-300">•</span>
+            <select
+              value={semester}
+              onChange={(e) => setSemester(e.target.value)}
+              aria-label="Semester"
+              className="bg-transparent font-semibold text-[#0F766E] focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Semesters</option>
+              {SEMESTERS.map((sem) => (
+                <option key={sem} value={sem}>
+                  {sem}
+                </option>
+              ))}
+            </select>
+            {semester !== 'ALL' && (
+              <span className="hidden md:inline text-[11px] text-slate-400 font-medium pl-1 border-l border-slate-200">
+                {activeTermRange.label}
+              </span>
+            )}
           </div>
           <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#EFF9F7] text-xs font-semibold text-[#0F766E]">
             <ShieldCheck className="w-3.5 h-3.5" />

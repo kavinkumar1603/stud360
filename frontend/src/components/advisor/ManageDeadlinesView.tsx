@@ -1,16 +1,43 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Calendar, Plus, Trash2, Clock } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Calendar, Plus, Trash2, Clock, Check } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { ACADEMIC_YEARS, SEMESTERS, getTermRange } from '../../utils/academicTerms';
 
 export const ManageDeadlinesView: React.FC = () => {
-  const { deadlines, addDeadline, deleteDeadline } = useApp();
+  const {
+    deadlines,
+    addDeadline,
+    deleteDeadline,
+    academicYear,
+    semester,
+    customTerms,
+    saveTermRange
+  } = useApp();
   
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Semester Period (AY Calendar) state
+  const [termAY, setTermAY] = useState(academicYear === 'ALL' ? '2026-2027' : academicYear);
+  const [termSem, setTermSem] = useState(semester === 'ALL' ? 'Semester 5' : semester);
+  const [termStart, setTermStart] = useState('');
+  const [termEnd, setTermEnd] = useState('');
+
+  useEffect(() => {
+    const range = getTermRange(termAY, termSem, customTerms);
+    setTermStart(range.startDate);
+    setTermEnd(range.endDate);
+  }, [termAY, termSem, customTerms]);
+
+  const handleSaveTerm = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!termStart || !termEnd) return;
+    saveTermRange(termAY, termSem, termStart, termEnd);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -146,6 +173,76 @@ export const ManageDeadlinesView: React.FC = () => {
           </div>
         </div>
 
+      </div>
+
+      {/* Semester Period (Per-AY Calendar Config) */}
+      <div className="bg-white border border-[#DCEEEB] rounded-3xl p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-[#0D9488]" />
+              Semester Time Period (Per Academic Year)
+            </h2>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Configure exact start and end dates for each Academic Year &amp; Semester to filter internships and term records accurately.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleSaveTerm} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+          <div>
+            <label className="block text-[11px] font-bold text-slate-600 mb-1">Academic Year</label>
+            <select
+              value={termAY}
+              onChange={(e) => setTermAY(e.target.value)}
+              className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:border-[#0D9488] outline-none"
+            >
+              {ACADEMIC_YEARS.map((ay) => (
+                <option key={ay} value={ay}>{ay}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold text-slate-600 mb-1">Semester</label>
+            <select
+              value={termSem}
+              onChange={(e) => setTermSem(e.target.value)}
+              className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:border-[#0D9488] outline-none"
+            >
+              {SEMESTERS.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold text-slate-600 mb-1">Start Date</label>
+            <input
+              type="date"
+              required
+              value={termStart}
+              onChange={(e) => setTermStart(e.target.value)}
+              className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:border-[#0D9488] outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold text-slate-600 mb-1">End Date</label>
+            <input
+              type="date"
+              required
+              value={termEnd}
+              min={termStart}
+              onChange={(e) => setTermEnd(e.target.value)}
+              className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:border-[#0D9488] outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-2.5 px-4 bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:opacity-95 text-white rounded-full text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-teal-600/20 cursor-pointer"
+          >
+            <Check className="w-4 h-4" />
+            Save Period
+          </button>
+        </form>
       </div>
     </div>
   );

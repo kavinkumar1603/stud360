@@ -36,15 +36,15 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
         editBtn: 'bg-[#EFF9F7] text-[#0F766E] hover:bg-[#DFF3EF]'
       }
     : {
-        cardBorder: 'border-[#ECEAF8]',
-        softBg: 'bg-[#F5F4FE]',
-        accentText: 'text-[#7C69EF]',
-        accentHover: 'hover:text-[#634FE2]',
-        pillBg: 'bg-[#F5F4FE] text-[#634FE2] border-[#DDD6FE]',
-        avatarGrad: 'from-[#7C69EF] to-[#634FE2]',
-        bannerGrad: 'from-[#7C69EF] to-[#634FE2]',
+        cardBorder: 'border-[#DCE8FD]',
+        softBg: 'bg-[#EFF6FF]',
+        accentText: 'text-[#2563EB]',
+        accentHover: 'hover:text-[#1D4ED8]',
+        pillBg: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
+        avatarGrad: 'from-[#2563EB] to-[#1D4ED8]',
+        bannerGrad: 'from-[#2563EB] to-[#1D4ED8]',
         bannerSub: 'text-violet-100',
-        editBtn: 'bg-[#F5F4FE] text-[#634FE2] hover:bg-[#EAE7FD]'
+        editBtn: 'bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#E0ECFF]'
       };
   // Resolve student details
   const student = students.find(s => s.id === currentInternship.student_id);

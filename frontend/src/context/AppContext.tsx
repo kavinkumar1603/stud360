@@ -1,6 +1,13 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  AcademicTermConfig,
+  getTermRange,
+  matchesTermInternship,
+  matchesTermLeave,
+  matchesTermOD
+} from '../utils/academicTerms';
 import {
   AcademicYear,
   Advisor,
@@ -79,6 +86,12 @@ interface AppContextType {
   updateInternship: (id: string, data: Partial<Internship>) => Promise<void>;
   deleteInternship: (id: string) => Promise<void>;
   advisorReviewInternship: (id: string, status: AdvisorStatus, remarks?: string) => Promise<void>;
+  customTerms: AcademicTermConfig[];
+  saveTermRange: (academicYear: string, semester: string, startDate: string, endDate: string) => void;
+  activeTermRange: { startDate: string; endDate: string; label: string; isCustom: boolean };
+  scopedODRequests: ODRequest[];
+  scopedLeaveApplications: LeaveApplication[];
+  scopedInternships: Internship[];
   resetToDefaultData: () => void;
 }
 
@@ -90,7 +103,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isInitializing, setIsInitializing] = useState<boolean>(true);
   const [academicYear, setAcademicYear] = useState<AcademicYear>('2026-2027');
-  const [semester, setSemester] = useState<Semester>('Semester 5');
+  const [semester, setSemester] = useState<Semester>('Semester 6');
 
   const [students, setStudents] = useState<Student[]>([]);
   const [advisors, setAdvisors] = useState<Advisor[]>([]);
@@ -105,6 +118,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   const [internships, setInternships] = useState<Internship[]>([]);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [customTerms, setCustomTerms] = useState<AcademicTermConfig[]>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('stud360_academic_terms');
+        if (saved) return JSON.parse(saved);
+      } catch {
+        // ignore invalid JSON
+      }
+    }
+    return [];
+  });
+
+  const saveTermRange = (ay: string, sem: string, startDate: string, endDate: string) => {
+    setCustomTerms((prev) => {
+      const filtered = prev.filter((t) => !(t.academicYear === ay && t.semester === sem));
+      const next = [...filtered, { academicYear: ay, semester: sem, startDate, endDate }];
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('stud360_academic_terms', JSON.stringify(next));
+      }
+      return next;
+    });
+    addToast(`Saved ${sem} (${ay}) calendar dates`, 'success');
+  };
+
+  const activeTermRange = useMemo(
+    () => getTermRange(academicYear, semester, customTerms),
+    [academicYear, semester, customTerms]
+  );
+
+  const scopedODRequests = useMemo(
+    () => odRequests.filter((od) => matchesTermOD(od, academicYear, semester, customTerms)),
+    [odRequests, academicYear, semester, customTerms]
+  );
+
+  const scopedLeaveApplications = useMemo(
+    () => leaveApplications.filter((l) => matchesTermLeave(l, academicYear, semester, customTerms)),
+    [leaveApplications, academicYear, semester, customTerms]
+  );
+
+  const scopedInternships = useMemo(
+    () => internships.filter((i) => matchesTermInternship(i, academicYear, semester, customTerms)),
+    [internships, academicYear, semester, customTerms]
+  );
 
   // Fetch data from Node.js backend on mount and poll for dynamic updates
   useEffect(() => {
@@ -870,6 +926,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateInternship,
         deleteInternship,
         advisorReviewInternship,
+        customTerms,
+        saveTermRange,
+        activeTermRange,
+        scopedODRequests,
+        scopedLeaveApplications,
+        scopedInternships,
         resetToDefaultData
       }}
     >

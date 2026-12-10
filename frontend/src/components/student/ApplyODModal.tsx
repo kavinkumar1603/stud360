@@ -142,12 +142,12 @@ export const ApplyODModal: React.FC<ApplyODModalProps> = ({ isOpen, onClose, onS
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-white rounded-3xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col my-auto border border-[#ECEAF8]">
+      <div className="bg-white rounded-3xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col my-auto border border-[#DCE8FD]">
         
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#F5F4FE] rounded-2xl flex items-center justify-center text-[#7C69EF]">
+            <div className="w-10 h-10 bg-[#EFF6FF] rounded-2xl flex items-center justify-center text-[#2563EB]">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -181,15 +181,15 @@ export const ApplyODModal: React.FC<ApplyODModalProps> = ({ isOpen, onClose, onS
                     onClick={() => setOdCategory('Internal')}
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                       odCategory === 'Internal'
-                        ? 'bg-[#F5F4FE] border-[#7C69EF] text-slate-900 shadow-xs ring-1 ring-[#7C69EF]/20'
+                        ? 'bg-[#EFF6FF] border-[#2563EB] text-slate-900 shadow-xs ring-1 ring-[#2563EB]/20'
                         : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-xs">
-                      <Building2 className={`w-4 h-4 ${odCategory === 'Internal' ? 'text-[#7C69EF]' : 'text-slate-400'}`} />
+                      <Building2 className={`w-4 h-4 ${odCategory === 'Internal' ? 'text-[#2563EB]' : 'text-slate-400'}`} />
                       <span className="text-sm">Internal OD</span>
                       {odCategory === 'Internal' && (
-                        <span className="ml-auto px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#7C69EF] text-white">Selected</span>
+                        <span className="ml-auto px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#2563EB] text-white">Selected</span>
                       )}
                     </div>
                     <p className="text-[11px] text-slate-500 leading-snug">
@@ -203,15 +203,15 @@ export const ApplyODModal: React.FC<ApplyODModalProps> = ({ isOpen, onClose, onS
                     onClick={() => setOdCategory('External')}
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                       odCategory === 'External'
-                        ? 'bg-[#F5F4FE] border-[#634FE2] text-slate-900 shadow-xs ring-1 ring-[#634FE2]/20'
+                        ? 'bg-[#EFF6FF] border-[#1D4ED8] text-slate-900 shadow-xs ring-1 ring-[#1D4ED8]/20'
                         : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-xs">
-                      <Globe className={`w-4 h-4 ${odCategory === 'External' ? 'text-[#634FE2]' : 'text-slate-400'}`} />
+                      <Globe className={`w-4 h-4 ${odCategory === 'External' ? 'text-[#1D4ED8]' : 'text-slate-400'}`} />
                       <span className="text-sm">External OD</span>
                       {odCategory === 'External' && (
-                        <span className="ml-auto px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#634FE2] text-white">Selected</span>
+                        <span className="ml-auto px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1D4ED8] text-white">Selected</span>
                       )}
                     </div>
                     <p className="text-[11px] text-slate-500 leading-snug">
@@ -226,15 +226,15 @@ export const ApplyODModal: React.FC<ApplyODModalProps> = ({ isOpen, onClose, onS
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Participation Type <span className="text-red-500">*</span>
                 </label>
-                <div className="flex bg-[#F5F4FE] border border-[#E6E3FC] p-1 rounded-full max-w-sm">
+                <div className="flex bg-[#EFF6FF] border border-[#DBEAFE] p-1 rounded-full max-w-sm">
                   <button
                     type="button"
                     id="btn-od-type-individual"
                     onClick={() => setRequestType('Individual')}
                     className={`flex-1 py-2 flex justify-center items-center gap-2 text-xs font-bold rounded-full transition-all cursor-pointer ${
                       requestType === 'Individual'
-                        ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-[#5B45D6]'
+                        ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-[#1D4ED8]'
                     }`}
                   >
                     <User className="w-3.5 h-3.5" /> Individual
@@ -245,8 +245,8 @@ export const ApplyODModal: React.FC<ApplyODModalProps> = ({ isOpen, onClose, onS
                     onClick={() => setRequestType('Team')}
                     className={`flex-1 py-2 flex justify-center items-center gap-2 text-xs font-bold rounded-full transition-all cursor-pointer ${
                       requestType === 'Team'
-                        ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-[#5B45D6]'
+                        ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-[#1D4ED8]'
                     }`}
                   >
                     <Users className="w-3.5 h-3.5" /> Team
@@ -489,7 +489,7 @@ export const ApplyODModal: React.FC<ApplyODModalProps> = ({ isOpen, onClose, onS
             type="button"
             onClick={handleDownload}
             disabled={!isSubmitEnabled}
-            className={`px-4 py-2 text-xs font-bold rounded-full border transition-all cursor-pointer ${isSubmitEnabled ? 'border-[#DDD6FE] text-[#634FE2] hover:bg-[#F5F4FE] bg-white' : 'border-slate-200 text-slate-400 bg-slate-50 cursor-not-allowed'}`}
+            className={`px-4 py-2 text-xs font-bold rounded-full border transition-all cursor-pointer ${isSubmitEnabled ? 'border-[#BFDBFE] text-[#1D4ED8] hover:bg-[#EFF6FF] bg-white' : 'border-slate-200 text-slate-400 bg-slate-50 cursor-not-allowed'}`}
           >
             Download Form
           </button>
@@ -504,7 +504,7 @@ export const ApplyODModal: React.FC<ApplyODModalProps> = ({ isOpen, onClose, onS
             form="apply-od-form"
             type="submit"
             disabled={!isSubmitEnabled}
-            className={`px-6 py-2.5 text-xs font-bold rounded-full shadow-md transition-all cursor-pointer ${isSubmitEnabled ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 text-white shadow-violet-500/20' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
+            className={`px-6 py-2.5 text-xs font-bold rounded-full shadow-md transition-all cursor-pointer ${isSubmitEnabled ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:opacity-95 text-white shadow-blue-500/20' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
           >
             Submit Application
           </button>

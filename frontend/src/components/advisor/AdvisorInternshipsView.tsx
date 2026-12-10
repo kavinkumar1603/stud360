@@ -30,7 +30,7 @@ interface AdvisorInternshipsViewProps {
 export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
   onSelectInternship
 }) => {
-  const { currentAdvisor, internships, students, advisorReviewInternship } = useApp();
+  const { currentAdvisor, scopedInternships: internships, students, advisorReviewInternship } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'Ongoing' | 'Completed'>('ALL');
