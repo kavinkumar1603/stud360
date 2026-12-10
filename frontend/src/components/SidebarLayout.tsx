@@ -110,7 +110,9 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
     return false;
   };
   const cohortInternships = (internships || []).filter(isCohortInternship);
-  const activeInternshipsCount = cohortInternships.length;
+  const activeInternshipsCount = cohortInternships.filter(
+    (i) => (i.advisor_status || 'PENDING') === 'PENDING'
+  ).length;
 
   const handleNavClick = (tab: NavTab) => {
     setActiveTab(tab);
