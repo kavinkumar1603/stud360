@@ -429,140 +429,126 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               <div
                 key={item.id}
                 onClick={() => onSelectInternship(item)}
-                className="bg-white rounded-3xl border border-[#DCEEEB] hover:border-[#5EEAD4] transition-all cursor-pointer flex flex-col overflow-hidden group"
+                className="bg-white rounded-3xl border border-[#DCEEEB] hover:border-[#0D9488]/60 hover:shadow-lg hover:shadow-teal-900/5 transition-all duration-200 cursor-pointer flex flex-col justify-between p-5 gap-4 group"
               >
-                {/* Student Banner Header */}
-                <div className="p-4 bg-[#F5FCFB] border-b border-[#E6F7F5] flex items-center justify-between gap-3">
+                {/* Top Row: Student + Single Approval Pill */}
+                <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-full bg-[#0D9488] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-2xl bg-[#EFF9F7] border border-[#CBECE6] text-[#0F766E] font-extrabold text-xs flex items-center justify-center shrink-0">
                       {st.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-slate-900 truncate group-hover:text-[#0F766E] transition-colors">
                         {st.name}
                       </p>
-                      <p className="text-[11px] text-slate-500 font-medium truncate">
+                      <p className="text-[11px] text-slate-400 font-medium truncate">
                         {st.roll} • {st.dept} {st.section ? `(${st.section})` : ''}
                       </p>
                     </div>
                   </div>
-                  <div className="w-8 h-8 rounded-full border border-[#CBECE6] bg-white flex items-center justify-center text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white transition-colors shrink-0">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
+
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 ${
+                      approvalStatus === 'APPROVED'
+                        ? 'bg-emerald-50 text-emerald-700'
+                        : approvalStatus === 'REJECTED'
+                          ? 'bg-rose-50 text-rose-700'
+                          : 'bg-amber-50 text-amber-700'
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        approvalStatus === 'APPROVED'
+                          ? 'bg-emerald-500'
+                          : approvalStatus === 'REJECTED'
+                            ? 'bg-rose-500'
+                            : 'bg-amber-500'
+                      }`}
+                    />
+                    {approvalStatus === 'APPROVED' ? 'Approved' : approvalStatus === 'REJECTED' ? 'Rejected' : 'Pending'}
+                  </span>
                 </div>
 
-                {/* Main Card Content */}
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    {/* Status & Type Badges */}
-                    <div className="flex items-center gap-1.5 flex-wrap mb-2.5">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFF9F7] text-[#0F766E]">
-                        {item.internship_type}
-                      </span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                        item.status === 'Completed'
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-amber-50 text-amber-700'
-                      }`}>
-                        {item.status}
-                      </span>
-                      {item.location_type && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">
-                          {item.location_type}
-                        </span>
-                      )}
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${
-                        approvalStatus === 'APPROVED'
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
-                          : approvalStatus === 'REJECTED'
-                            ? 'bg-rose-50 text-rose-700 border border-rose-200/60'
-                            : 'bg-slate-100 text-slate-600 border border-slate-200/60'
-                      }`}>
-                        {approvalStatus === 'APPROVED' ? (
-                          <CheckCircle2 className="w-3 h-3" />
-                        ) : approvalStatus === 'REJECTED' ? (
-                          <XCircle className="w-3 h-3" />
-                        ) : (
-                          <Clock className="w-3 h-3" />
-                        )}
-                        {approvalStatus === 'APPROVED' ? 'Approved' : approvalStatus === 'REJECTED' ? 'Rejected' : 'Pending'}
+                {/* Role & Organization Hero */}
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#0F766E] transition-colors line-clamp-1">
+                    {item.title}
+                  </h3>
+                  <div className="flex items-center gap-1.5 text-xs text-slate-600 font-semibold">
+                    <Building2 className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                    <span className="truncate">{item.organization}</span>
+                    {item.company_website && (
+                      <a
+                        href={item.company_website.startsWith('http') ? item.company_website : `https://${item.company_website}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-slate-400 hover:text-[#0D9488] ml-0.5 shrink-0"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                  <p className="text-[11px] font-medium text-slate-400 pt-0.5">
+                    {item.internship_type}
+                    {item.location_type ? ` • ${item.location_type}` : ''}
+                    {' • '}
+                    <span className={item.status === 'Completed' ? 'text-emerald-600 font-semibold' : 'text-[#0D9488] font-semibold'}>
+                      {item.status}
+                    </span>
+                  </p>
+                </div>
+
+                {/* Soft Bento Metadata Box */}
+                <div className="bg-[#F6FCFB] border border-[#E4F4F1] rounded-2xl p-3.5 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-slate-600 font-medium min-w-0 truncate">
+                      <Calendar className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                      <span className="truncate">
+                        {item.start_date} → {item.status === 'Ongoing' ? 'Present' : item.end_date || 'N/A'}
                       </span>
                     </div>
-
-                    {/* Internship Title */}
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0F766E] transition-colors line-clamp-1 mb-1">
-                      {item.title}
-                    </h3>
-
-                    {/* Company / Organization */}
-                    <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
-                      <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span className="truncate">{item.organization}</span>
-                      {item.company_website && (
-                        <a
-                          href={item.company_website.startsWith('http') ? item.company_website : `https://${item.company_website}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-slate-400 hover:text-[#0D9488] ml-1"
-                        >
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      )}
-                    </div>
+                    <span className="text-[10px] font-bold text-[#0F766E] bg-white border border-[#CBECE6] px-2 py-0.5 rounded-full shrink-0">
+                      {durationStr}
+                    </span>
                   </div>
 
-                  {/* Dates & Duration */}
-                  <div className="pt-3 border-t border-slate-100 space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-1.5 text-slate-500 font-medium">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{item.start_date}</span>
-                        <span>→</span>
-                        <span className={item.status === 'Ongoing' ? 'text-[#0D9488] font-semibold' : 'text-slate-700'}>
-                          {item.status === 'Ongoing' ? 'Present' : item.end_date || 'N/A'}
-                        </span>
-                      </div>
-                      <span className="text-[11px] font-bold text-[#0F766E] bg-[#EFF9F7] px-2.5 py-0.5 rounded-full">
-                        {durationStr}
-                      </span>
-                    </div>
-
-                    {/* Mentors Preview */}
-                    {item.mentors && item.mentors.length > 0 && item.mentors[0].name && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
-                        <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        <span className="truncate">
+                  {(item.mentors?.[0]?.name || hasDocs) && (
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E4F4F1] text-[11px]">
+                      {item.mentors?.[0]?.name ? (
+                        <span className="text-slate-500 truncate">
                           Mentor: <strong className="text-slate-800">{item.mentors[0].name}</strong>
-                          {item.mentors.length > 1 && ` (+${item.mentors.length - 1} more)`}
                         </span>
-                      </div>
-                    )}
+                      ) : (
+                        <span className="text-slate-400">No mentor</span>
+                      )}
 
-                    {/* Documents Indicator */}
-                    {hasDocs && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 pt-1">
-                        <FileText className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
-                        <span>Docs:</span>
-                        <div className="flex items-center gap-1">
+                      {hasDocs && (
+                        <div className="flex items-center gap-1 shrink-0">
                           {item.documents?.offer_letter && (
-                            <span className="px-2 py-0.5 bg-[#EFF9F7] text-[#0F766E] rounded-full text-[9px] font-bold">Offer</span>
+                            <span className="px-2 py-0.5 bg-white border border-[#CBECE6] text-[#0F766E] rounded-full text-[9px] font-bold">
+                              Offer
+                            </span>
                           )}
                           {item.documents?.completion_certificate && (
-                            <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full text-[9px] font-bold">Cert</span>
+                            <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full text-[9px] font-bold">
+                              Cert
+                            </span>
                           )}
                           {item.documents?.internship_report && (
-                            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-full text-[9px] font-bold">Report</span>
+                            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-full text-[9px] font-bold">
+                              Report
+                            </span>
                           )}
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                {/* Footer Action */}
-                <div className="px-5 py-3 bg-[#F5FCFB] border-t border-[#E6F7F5] flex items-center justify-between gap-2 text-xs font-bold text-[#0F766E] group-hover:bg-[#EFF9F7] transition-colors">
-                  <span className="inline-flex items-center gap-1.5 text-[11px]">
+                {/* Minimalist Footer */}
+                <div className="pt-1 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] group-hover:translate-x-0.5 transition-transform">
                     <span>View Details</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#0D9488]" />
                   </span>
@@ -573,7 +559,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                         type="button"
                         disabled={isReviewing}
                         onClick={(e) => handleQuickReview(e, item.id, 'APPROVED')}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 text-white text-[11px] font-bold shadow-2xs transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:opacity-95 disabled:opacity-50 text-white text-[11px] font-bold shadow-xs transition-all cursor-pointer"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Approve</span>
@@ -584,17 +570,11 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                         type="button"
                         disabled={isReviewing}
                         onClick={(e) => handleQuickReview(e, item.id, 'REJECTED')}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-rose-200 disabled:opacity-50 text-rose-700 text-[11px] font-bold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-rose-200 disabled:opacity-50 text-rose-600 text-[11px] font-bold transition-colors cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                         <span>Reject</span>
                       </button>
-                    )}
-                    {approvalStatus === 'APPROVED' && (
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Approved</span>
-                      </span>
                     )}
                   </div>
                 </div>
