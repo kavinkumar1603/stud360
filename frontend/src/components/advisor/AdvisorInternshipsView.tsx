@@ -216,11 +216,11 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
 
       {/* KPI Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Cohort Records</span>
+        <div className="p-5 bg-sky-50/70 rounded-3xl border border-sky-200/80 flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-sky-600 uppercase tracking-wider">Cohort Records</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-extrabold text-slate-900">{totalCohort}</span>
-            <span className="text-xs font-semibold text-slate-400">Total</span>
+            <span className="text-3xl font-extrabold text-sky-900">{totalCohort}</span>
+            <span className="text-xs font-semibold text-sky-600">Total</span>
           </div>
         </div>
 
@@ -235,7 +235,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           </div>
         </div>
 
-        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
+        <div className="p-5 bg-emerald-50/70 rounded-3xl border border-emerald-200/80 flex flex-col justify-between">
           <div className="flex items-center justify-between text-emerald-600">
             <span className="text-[11px] font-bold uppercase tracking-wider">Completed</span>
             <CheckCircle2 className="w-4 h-4" />
@@ -246,19 +246,19 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           </div>
         </div>
 
-        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider">Internal Training</span>
+        <div className="p-5 bg-indigo-50/70 rounded-3xl border border-indigo-200/80 flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">Internal Training</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-extrabold text-slate-900">{internalCount}</span>
-            <span className="text-xs font-semibold text-slate-400">In-house</span>
+            <span className="text-3xl font-extrabold text-indigo-900">{internalCount}</span>
+            <span className="text-xs font-semibold text-indigo-500">In-house</span>
           </div>
         </div>
 
-        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">External Industry</span>
+        <div className="p-5 bg-amber-50/70 rounded-3xl border border-amber-200/80 flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider">External Industry</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-extrabold text-slate-900">{externalCount}</span>
-            <span className="text-xs font-semibold text-slate-400">Industry</span>
+            <span className="text-3xl font-extrabold text-amber-900">{externalCount}</span>
+            <span className="text-xs font-semibold text-amber-600">Industry</span>
           </div>
         </div>
       </div>
