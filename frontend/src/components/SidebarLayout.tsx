@@ -168,8 +168,6 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
     }
     return false;
   };
-<<<<<<< HEAD
-  const activeInternshipsCount = (internships || []).filter(isCohortInternship).length;
 
   // Student notification count (pending ODs + upcoming deadlines)
   const studentPendingODs = (odRequests || []).filter(
@@ -190,12 +188,12 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
   const notificationCount = isAdvisor
     ? pendingODCount + pendingLeaveCount
     : studentPendingODs + upcomingDeadlinesCount;
-=======
+
   const cohortInternships = (internships || []).filter(isCohortInternship);
   const activeInternshipsCount = cohortInternships.filter(
     (i) => (i.advisor_status || 'PENDING') === 'PENDING'
   ).length;
->>>>>>> 2b526052ab2273a45b5a860bb7e040375c446365
+
 
   const handleNavClick = (tab: NavTab) => {
     setActiveTab(tab);
