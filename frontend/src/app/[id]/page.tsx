@@ -25,7 +25,7 @@ import { AdvisorODProofsView } from '@/components/advisor/AdvisorODProofsView';
 import { LeaveDetailAdvisorView } from '@/components/advisor/LeaveDetailAdvisorView';
 import { AdvisorInternshipsView } from '@/components/advisor/AdvisorInternshipsView';
 import { ODRequest, Student, LeaveApplication, Internship } from '@/types';
-import { Loader2 } from 'lucide-react';
+import LiquidWaveSpinner from '@/components/ui/spinner-10';
 import { useRouter } from 'next/navigation';
 
 export default function DashboardRoute({ params }: { params: Promise<{ id: string }> }) {
@@ -105,9 +105,8 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
 
   if (isInitializing || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-        <p className="text-sm font-semibold text-slate-500">Loading your profile...</p>
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center">
+        <LiquidWaveSpinner size="md" />
       </div>
     );
   }

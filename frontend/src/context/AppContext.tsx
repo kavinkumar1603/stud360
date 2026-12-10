@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   AcademicTermConfig,
   getTermRange,
@@ -38,6 +38,7 @@ interface AppContextType {
   setRole: (role: UserRole) => void;
   isAuthenticated: boolean;
   isInitializing: boolean;
+  refreshSession: () => Promise<void>;
   login: (userId: string, targetRole: UserRole) => void;
   logout: () => void;
   academicYear: AcademicYear;
@@ -162,90 +163,91 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [internships, academicYear, semester, customTerms]
   );
 
-  // Fetch data from Node.js backend on mount and poll for dynamic updates
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const token = sessionStorage.getItem('token');
-        if (!token) {
-          setIsInitializing(false);
+  // Fetch data from Node.js backend on mount and after login
+  const fetchData = useCallback(async () => {
+    try {
+      const token = sessionStorage.getItem('token');
+      if (!token) {
+        setIsInitializing(false);
+        return;
+      }
+
+      const response = await fetch(`${API_URL}/data`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          sessionStorage.removeItem('token');
+          sessionStorage.removeItem('userId');
+          sessionStorage.removeItem('userRole');
+          window.location.href = '/';
           return;
         }
-
-        const response = await fetch(`${API_URL}/data`, {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        });
-        
-        if (!response.ok) {
-          if (response.status === 401) {
-            sessionStorage.removeItem('token');
-            sessionStorage.removeItem('userId');
-            sessionStorage.removeItem('userRole');
-            window.location.href = '/';
-            return;
-          }
-          throw new Error('Network response was not ok');
-        }
-        const data = await response.json();
-        
-        if (data.students) setStudents(data.students);
-        if (data.advisors) setAdvisors(data.advisors);
-        if (data.classes) setClasses(data.classes);
-        
-        if (data.leaveApplications) {
-          setLeaveApplications(data.leaveApplications);
-        }
-
-        if (data.odRequests) {
-          const mapped = data.odRequests.map((od: any) => ({
-            ...od,
-            academic_year: od.academic_year === '2024-2025' ? '2026-2027' : od.academic_year,
-            od_category: od.od_category || (od.description && od.description.includes('OD Scope: Internal OD') ? 'Internal' : 'External')
-          }));
-          setOdRequests(mapped);
-        }
-        if (data.deadlines) setDeadlines(data.deadlines);
-        if (data.internships) setInternships(data.internships);
-        
-        let storedUserId = sessionStorage.getItem('userId');
-        let storedUserRole = sessionStorage.getItem('userRole');
-
-        // Fallback for older sessions: decode the JWT token directly
-        if (token && (!storedUserId || !storedUserRole)) {
-          try {
-            const payload = JSON.parse(atob(token.split('.')[1]));
-            storedUserId = payload.id;
-            storedUserRole = payload.role;
-            sessionStorage.setItem('userId', payload.id);
-            sessionStorage.setItem('userRole', payload.role);
-          } catch (e) {
-            console.error('An error occurred');
-          }
-        }
-
-        if (storedUserId && storedUserRole) {
-          setRole(storedUserRole as any);
-          if (storedUserRole === 'STUDENT') {
-            const found = data.students?.find((s: Student) => s.id === storedUserId);
-            if (found) {
-              setCurrentStudent(found);
-            }
-          } else {
-            const found = data.advisors?.find((a: Advisor) => a.id === storedUserId);
-            if (found) setCurrentAdvisor(found);
-          }
-          setIsAuthenticated(true);
-        }
-      } catch (err) {
-        console.warn('Failed to fetch initial data, check backend connection');
-      } finally {
-        setIsInitializing(false);
+        throw new Error('Network response was not ok');
       }
-    };
-    fetchData();
+      const data = await response.json();
+
+      if (data.students) setStudents(data.students);
+      if (data.advisors) setAdvisors(data.advisors);
+      if (data.classes) setClasses(data.classes);
+
+      if (data.leaveApplications) {
+        setLeaveApplications(data.leaveApplications);
+      }
+
+      if (data.odRequests) {
+        const mapped = data.odRequests.map((od: any) => ({
+          ...od,
+          academic_year: od.academic_year === '2024-2025' ? '2026-2027' : od.academic_year,
+          od_category: od.od_category || (od.description && od.description.includes('OD Scope: Internal OD') ? 'Internal' : 'External')
+        }));
+        setOdRequests(mapped);
+      }
+      if (data.deadlines) setDeadlines(data.deadlines);
+      if (data.internships) setInternships(data.internships);
+
+      let storedUserId = sessionStorage.getItem('userId');
+      let storedUserRole = sessionStorage.getItem('userRole');
+
+      // Fallback for older sessions: decode the JWT token directly
+      if (token && (!storedUserId || !storedUserRole)) {
+        try {
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          storedUserId = payload.id;
+          storedUserRole = payload.role;
+          sessionStorage.setItem('userId', payload.id);
+          sessionStorage.setItem('userRole', payload.role);
+        } catch (e) {
+          console.error('An error occurred');
+        }
+      }
+
+      if (storedUserId && storedUserRole) {
+        setRole(storedUserRole as any);
+        if (storedUserRole === 'STUDENT') {
+          const found = data.students?.find((s: Student) => s.id === storedUserId);
+          if (found) {
+            setCurrentStudent(found);
+          }
+        } else {
+          const found = data.advisors?.find((a: Advisor) => a.id === storedUserId);
+          if (found) setCurrentAdvisor(found);
+        }
+        setIsAuthenticated(true);
+      }
+    } catch (err) {
+      console.warn('Failed to fetch initial data, check backend connection');
+    } finally {
+      setIsInitializing(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   const login = (userId: string, targetRole: UserRole) => {
     setRole(targetRole);
@@ -886,6 +888,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setRole,
         isAuthenticated,
         isInitializing,
+        refreshSession: fetchData,
         login,
         logout,
         academicYear,
