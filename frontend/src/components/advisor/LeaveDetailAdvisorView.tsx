@@ -176,7 +176,7 @@ export const LeaveDetailAdvisorView: React.FC<LeaveDetailAdvisorViewProps> = ({ 
                   {currentLeave.scholar_type}
                 </span>
                 {tutorName && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase tracking-widest border border-indigo-100">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFF9F7] text-[#0F766E] text-[10px] font-bold uppercase tracking-widest border border-[#CBECE6]">
                     <UserCheck className="w-3.5 h-3.5" />
                     Tutor: {tutorName}
                   </span>

@@ -36,70 +36,72 @@ export const RepresentativeDashboardView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-24">
       {/* Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
-          <Users className="w-5 h-5 text-indigo-500" />
+      <div className="bg-white p-6 rounded-3xl border border-[#ECEAF8]">
+        <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
+          <span className="w-9 h-9 rounded-2xl bg-[#F5F4FE] text-[#7C69EF] flex items-center justify-center">
+            <Users className="w-4 h-4" />
+          </span>
           Class Representative Dashboard
         </h2>
-        <p className="text-xs text-slate-500 mt-1 font-medium">
-          Overview of leave applications and approvals for all batches in the portal.
+        <p className="text-xs text-slate-400 mt-1 font-medium">
+          Overview of leave applications and approvals for your class cohort.
         </p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <Users className="w-6 h-6" />
+        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#F5F4FE] text-[#7C69EF] flex items-center justify-center shrink-0">
+            <Users className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Students</p>
-            <p className="text-2xl font-black text-slate-900">{totalStudents}</p>
+            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Students</p>
+            <p className="text-2xl font-extrabold text-slate-900">{totalStudents}</p>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-            <FileText className="w-6 h-6" />
+        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#EFEFFE] text-[#634FE2] flex items-center justify-center shrink-0">
+            <FileText className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">On Leave Today</p>
-            <p className="text-2xl font-black text-slate-900">{todaysLeaves}</p>
+            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">On Leave Today</p>
+            <p className="text-2xl font-extrabold text-slate-900">{todaysLeaves}</p>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <CheckCircle className="w-6 h-6" />
+        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Approved</p>
-            <p className="text-2xl font-black text-slate-900">{approvedLeaves}</p>
+            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Approved</p>
+            <p className="text-2xl font-extrabold text-slate-900">{approvedLeaves}</p>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-            <Clock className="w-6 h-6" />
+        <div className="bg-white p-5 rounded-3xl border border-[#ECEAF8] flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <Clock className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Pending</p>
-            <p className="text-2xl font-black text-slate-900">{pendingLeaves}</p>
+            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pending</p>
+            <p className="text-2xl font-extrabold text-slate-900">{pendingLeaves}</p>
           </div>
         </div>
       </div>
 
       {/* Leave List */}
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-[#ECEAF8] rounded-3xl overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h3 className="text-sm font-bold text-slate-900">Leave Applications</h3>
-          <div className="flex bg-slate-100 p-1 rounded-lg">
+          <h3 className="text-base font-bold text-slate-900">Leave Applications</h3>
+          <div className="inline-flex bg-[#F5F4FE] border border-[#E6E3FC] p-1 rounded-full">
             {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map(f => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-4 py-1.5 rounded-md text-[11px] font-bold transition-all ${
-                  filter === f ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                className={`px-4 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                  filter === f ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs' : 'text-slate-600 hover:text-[#5B45D6]'
                 }`}
               >
                 {f}
@@ -107,14 +109,14 @@ export const RepresentativeDashboardView: React.FC = () => {
             ))}
           </div>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto p-2">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-slate-50 border-b border-slate-100 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
+            <thead className="bg-[#F5F4FE] text-[#6E63B5] font-bold uppercase text-[10px] tracking-wider">
               <tr>
-                <th className="px-6 py-4">Student</th>
-                <th className="px-6 py-4">Leave Type</th>
-                <th className="px-6 py-4">Duration</th>
-                <th className="px-6 py-4 text-right">Status</th>
+                <th className="px-5 py-3 rounded-l-xl">Student</th>
+                <th className="px-5 py-3">Leave Type</th>
+                <th className="px-5 py-3">Duration</th>
+                <th className="px-5 py-3 rounded-r-xl text-right">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

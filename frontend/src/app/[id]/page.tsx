@@ -148,6 +148,8 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
           onSelectODRequest={(od) => setSelectedOD(od)}
           onNavigateTab={(tab) => {
             if (tab === 'requests') setActiveTab('student_requests');
+            if (tab === 'leaves') setActiveTab('student_leaves');
+            if (tab === 'internships') setActiveTab('student_internships');
           }}
         />
       ) : activeTab === 'student_requests' ? (
@@ -218,6 +220,8 @@ export default function DashboardRoute({ params }: { params: Promise<{ id: strin
           onSelectODRequest={(od) => setSelectedOD(od)}
           onNavigateTab={(tab) => {
             if (tab === 'requests') setActiveTab('student_requests');
+            if (tab === 'leaves') setActiveTab('student_leaves');
+            if (tab === 'internships') setActiveTab('student_internships');
           }}
         />
       )}

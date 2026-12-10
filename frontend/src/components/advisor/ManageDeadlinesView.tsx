@@ -28,11 +28,11 @@ export const ManageDeadlinesView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Manage Deadlines</h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white">{deadlines.length}</span>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900">Manage Deadlines</h1>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0D9488] text-white">{deadlines.length}</span>
           </div>
-          <p className="text-xs text-slate-500 font-medium mt-0.5 max-w-2xl">
+          <p className="text-xs text-slate-400 font-medium mt-0.5 max-w-2xl">
             Set and manage upcoming deadlines for your assigned cohort. These will appear on the student dashboard.
           </p>
         </div>
@@ -41,9 +41,9 @@ export const ManageDeadlinesView: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left Column: Form */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs h-fit">
+        <div className="bg-white border border-[#DCEEEB] rounded-3xl p-6 h-fit">
           <div className="flex items-center gap-2 mb-6 pb-4 border-b border-slate-100">
-            <Calendar className="w-5 h-5 text-blue-600" />
+            <Calendar className="w-5 h-5 text-[#0D9488]" />
             <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Add New Deadline</h2>
           </div>
           
@@ -57,7 +57,7 @@ export const ManageDeadlinesView: React.FC = () => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. NPTEL Registration"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488] outline-none transition-shadow"
                 />
               </div>
               <div>
@@ -67,7 +67,7 @@ export const ManageDeadlinesView: React.FC = () => {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Optional context or instructions..."
                   rows={3}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 outline-none transition-shadow resize-none"
+                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488] outline-none transition-shadow resize-none"
                 />
               </div>
               <div>
@@ -77,13 +77,13 @@ export const ManageDeadlinesView: React.FC = () => {
                   required
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488] outline-none transition-shadow"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm mt-4 cursor-pointer"
+                className="w-full py-2.5 bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:opacity-95 disabled:opacity-50 text-white rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md shadow-teal-600/20 mt-4 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 Publish Deadline
@@ -94,15 +94,15 @@ export const ManageDeadlinesView: React.FC = () => {
 
         {/* Right Columns: List */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <div className="bg-white border border-[#DCEEEB] rounded-3xl p-6">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 pb-4 border-b border-slate-100 mb-4">
               Current Deadlines
             </h2>
 
             {deadlines.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-                <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-3 border border-slate-100">
-                  <Clock className="w-8 h-8 text-slate-300" />
+                <div className="w-16 h-16 bg-[#EFF9F7] rounded-full flex items-center justify-center mb-3 border border-[#CBECE6]">
+                  <Clock className="w-8 h-8 text-[#0D9488]" />
                 </div>
                 <p className="text-sm font-bold text-slate-900">No active deadlines</p>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm">
@@ -112,10 +112,10 @@ export const ManageDeadlinesView: React.FC = () => {
             ) : (
               <div className="space-y-3">
                 {deadlines.map((dl) => (
-                  <div key={dl.id} className="flex items-center justify-between p-4 bg-slate-50/50 border border-slate-200 rounded-xl hover:border-blue-300 hover:bg-blue-50/10 transition-all group">
+                  <div key={dl.id} className="flex items-center justify-between p-4 bg-[#F5FCFB] border border-[#DCEEEB] rounded-2xl hover:border-[#5EEAD4] transition-all group">
                     <div className="flex gap-4 items-start">
-                      <div className="text-center px-3 py-2 bg-white rounded-xl border border-slate-200 shadow-xs shrink-0 min-w-[60px]">
-                        <span className="text-[10px] font-black uppercase text-blue-600 block leading-none mb-1">
+                      <div className="text-center px-3 py-2 bg-white rounded-2xl border border-[#CBECE6] shrink-0 min-w-[60px]">
+                        <span className="text-[10px] font-black uppercase text-[#0D9488] block leading-none mb-1">
                           {new Date(dl.due_date).toLocaleString('default', { month: 'short' })}
                         </span>
                         <span className="text-xl font-black text-slate-900 leading-none">
@@ -126,7 +126,7 @@ export const ManageDeadlinesView: React.FC = () => {
                         <h4 className="text-sm font-bold text-slate-900 leading-tight">{dl.title}</h4>
                         {dl.description && <p className="text-xs text-slate-600 mt-1 max-w-lg">{dl.description}</p>}
                         <div className="flex items-center gap-2 mt-2">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-700">
+                          <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#EFF9F7] text-[#0F766E]">
                             Upcoming
                           </span>
                         </div>

@@ -82,33 +82,33 @@ export const LeaveApplicationsListView: React.FC<LeaveApplicationsListViewProps>
         </div>
         <button
           onClick={onOpenApplyLeave}
-          className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 self-start sm:self-auto"
+          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 text-white text-xs font-semibold transition-all shadow-md shadow-violet-500/20 flex items-center gap-2 self-start sm:self-auto cursor-pointer"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-3.5 h-3.5" />
           <span>New Leave Request</span>
         </button>
       </div>
 
-      <div className="bg-white  border border-slate-200  rounded-2xl p-4 shadow-xs space-y-4">
+      <div className="bg-white border border-[#ECEAF8] rounded-3xl p-5 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by purpose or type..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200  bg-slate-50/50  text-xs text-slate-900  focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#7C69EF]/20 focus:border-[#7C69EF] font-medium"
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F5F4FE] border border-[#E6E3FC] overflow-x-auto">
           {['ALL', 'PENDING', 'APPROVED', 'REJECTED'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTabFilter(tab as any)}
-              className={`${activeTabFilter === tab ? 'bg-teal-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'} px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer`}
+              className={`${activeTabFilter === tab ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-xs' : 'text-slate-600 hover:text-[#5B45D6]'} px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer`}
             >
               {tab}
             </button>
@@ -117,37 +117,37 @@ export const LeaveApplicationsListView: React.FC<LeaveApplicationsListViewProps>
       </div>
 
       {/* Table View */}
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-white border border-[#ECEAF8] rounded-3xl overflow-hidden">
         {filteredLeaves.length === 0 ? (
           <div className="p-12 text-center space-y-3">
             <p className="text-xs text-slate-500 font-medium">No leave applications found matching this filter.</p>
             <button
               onClick={onOpenApplyLeave}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white text-xs font-semibold hover:opacity-95 cursor-pointer shadow-md shadow-violet-500/20"
             >
               <Plus className="w-3.5 h-3.5" /> Apply for Leave
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto p-2">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/50 text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                  <th className="py-3 px-6">Leave Type</th>
-                  <th className="py-3 px-6">Purpose</th>
-                  <th className="py-3 px-6">Date Range</th>
-                  <th className="py-3 px-6 text-right">Status</th>
+                <tr className="bg-[#F5F4FE] text-[10px] uppercase font-bold text-[#6E63B5] tracking-wider">
+                  <th className="py-3 px-5 rounded-l-xl">Leave Type</th>
+                  <th className="py-3 px-5">Purpose</th>
+                  <th className="py-3 px-5">Date Range</th>
+                  <th className="py-3 px-5 rounded-r-xl text-right">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
                 {filteredLeaves.map((l) => (
-                  <tr key={l.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={l.id} className="hover:bg-[#FAF9FF] transition-colors">
                     {/* LEAVE TYPE */}
-                    <td className="py-4 px-6">
+                    <td className="py-4 px-5">
                       <div className="font-bold text-slate-900 text-xs">{l.leave_type} Leave</div>
                       <div className="text-[11px] text-slate-400 mt-0.5">{l.scholar_type}</div>
                       {getTutorName(l) && (
-                        <div className="text-[10px] text-indigo-600 font-semibold mt-1">
+                        <div className="text-[10px] text-[#7C69EF] font-semibold mt-1">
                           Tutor: {getTutorName(l)}
                         </div>
                       )}

@@ -119,24 +119,26 @@ export const AdvisorLeaveRequestsView: React.FC<AdvisorLeaveRequestsViewProps> =
       <div className="flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <Briefcase className="w-5 h-5 text-teal-600" />
+            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
+              <span className="w-9 h-9 rounded-2xl bg-[#EFF9F7] text-[#0D9488] flex items-center justify-center">
+                <Briefcase className="w-4 h-4" />
+              </span>
               Leave Applications
             </h2>
-            <p className="text-xs text-slate-500 mt-1 mb-4">
+            <p className="text-xs text-slate-400 mt-1 mb-2">
               Review and manage student Leave requests
             </p>
           </div>
         </div>
 
         {/* Global Filters: Semester & Date Filter */}
-        <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 rounded-2xl border border-slate-200">
+        <div className="flex flex-col sm:flex-row gap-3 bg-white p-4 rounded-3xl border border-[#DCEEEB]">
           <div className="flex-1">
             <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Filter by Semester</label>
             <select
               value={selectedSem}
               onChange={(e) => setSelectedSem(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-xs text-slate-700 font-medium focus:outline-none cursor-pointer"
+              className="w-full px-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#0D9488] cursor-pointer"
             >
               <option value="ALL">All Semesters</option>
               <option value="Semester 1">Semester 1</option>
@@ -157,7 +159,7 @@ export const AdvisorLeaveRequestsView: React.FC<AdvisorLeaveRequestsViewProps> =
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-xs text-slate-700 font-medium focus:outline-none cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#0D9488] cursor-pointer"
                 title="Filter by Leave Date"
               />
               {selectedDate && (

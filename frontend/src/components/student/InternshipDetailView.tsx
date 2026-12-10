@@ -15,6 +15,30 @@ interface InternshipDetailViewProps {
 export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ internship, onBack, onEdit, canEdit = true }) => {
   const { deleteInternship, students, role } = useApp();
 
+  const isAdvisor = role === 'ADVISOR';
+  const theme = isAdvisor
+    ? {
+        cardBorder: 'border-[#DCEEEB]',
+        softBg: 'bg-[#EFF9F7]',
+        accentText: 'text-[#0D9488]',
+        accentHover: 'hover:text-[#0F766E]',
+        pillBg: 'bg-[#EFF9F7] text-[#0F766E] border-[#CBECE6]',
+        avatarGrad: 'from-[#0D9488] to-[#0F766E]',
+        bannerGrad: 'from-[#0D9488] to-[#0F766E]',
+        bannerSub: 'text-teal-100',
+        editBtn: 'bg-[#EFF9F7] text-[#0F766E] hover:bg-[#DFF3EF]'
+      }
+    : {
+        cardBorder: 'border-[#ECEAF8]',
+        softBg: 'bg-[#F5F4FE]',
+        accentText: 'text-[#7C69EF]',
+        accentHover: 'hover:text-[#634FE2]',
+        pillBg: 'bg-[#F5F4FE] text-[#634FE2] border-[#DDD6FE]',
+        avatarGrad: 'from-[#7C69EF] to-[#634FE2]',
+        bannerGrad: 'from-[#7C69EF] to-[#634FE2]',
+        bannerSub: 'text-violet-100',
+        editBtn: 'bg-[#F5F4FE] text-[#634FE2] hover:bg-[#EAE7FD]'
+      };
   // Resolve student details
   const student = students.find(s => s.id === internship.student_id);
   const studentName = internship.student_name || student?.name || 'Student';
@@ -58,17 +82,17 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
           {canEdit && onEdit && (
             <button
               onClick={() => onEdit(internship)}
-              className="flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-sm font-bold transition-colors cursor-pointer"
+              className={`flex items-center gap-2 px-4 py-2 ${theme.editBtn} rounded-full text-xs font-bold transition-colors cursor-pointer`}
             >
-              <Pencil className="w-4 h-4" />
+              <Pencil className="w-3.5 h-3.5" />
               Edit
             </button>
           )}
           <button
             onClick={handleDelete}
-            className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-700 hover:bg-red-100 rounded-lg text-sm font-bold transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-full text-xs font-bold transition-colors cursor-pointer"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="w-3.5 h-3.5" />
             Delete
           </button>
         </div>
@@ -76,15 +100,15 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
 
       {/* Student Profile Card (Shown for Advisor or when student details are available) */}
       {(studentName !== 'Student' || studentRoll) && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className={`bg-white rounded-3xl border ${theme.cardBorder} p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4`}>
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-amber-700 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+            <div className={`w-12 h-12 rounded-full bg-gradient-to-tr ${theme.avatarGrad} text-white font-bold flex items-center justify-center text-sm`}>
               {studentName.split(' ').map(n => n[0]).join('').slice(0, 2)}
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-extrabold text-slate-900">{studentName}</h2>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${theme.pillBg}`}>
                   Student Intern
                 </span>
               </div>
@@ -96,7 +120,7 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
           {studentEmail && (
             <a
               href={`mailto:${studentEmail}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition-colors w-fit"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full text-xs font-semibold text-slate-700 transition-colors w-fit"
             >
               <Mail className="w-3.5 h-3.5 text-slate-500" />
               <span>{studentEmail}</span>
@@ -106,25 +130,25 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
       )}
 
       {/* Main Details Card */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className={`bg-white rounded-3xl border ${theme.cardBorder} overflow-hidden`}>
         
         {/* Banner / Title section */}
-        <div className="bg-gradient-to-r from-indigo-600 to-indigo-800 px-6 py-8 text-white relative">
+        <div className={`bg-gradient-to-r ${theme.bannerGrad} px-6 py-8 text-white relative`}>
           <div className="flex flex-wrap gap-2 mb-4">
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur-md border border-white/10 uppercase tracking-wide">
               {internship.internship_type} Internship
             </span>
             <span className={`px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md border uppercase tracking-wide ${
-              internship.status === 'Completed' ? 'bg-emerald-500/20 border-emerald-400/30 text-emerald-50' : 'bg-amber-500/20 border-amber-400/30 text-amber-50'
+              internship.status === 'Completed' ? 'bg-emerald-500/25 border-emerald-300/30 text-emerald-50' : 'bg-white/20 border-white/20 text-white'
             }`}>
               {internship.status}
             </span>
           </div>
           
-          <h1 className="text-3xl font-extrabold tracking-tight mb-2">{internship.title}</h1>
-          <div className="flex items-center gap-2 text-indigo-100 font-medium">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{internship.title}</h1>
+          <div className={`flex items-center gap-2 ${theme.bannerSub} font-medium`}>
             <Building2 className="w-5 h-5" />
-            <span className="text-lg">{internship.organization}</span>
+            <span className="text-base sm:text-lg">{internship.organization}</span>
           </div>
         </div>
 
@@ -163,7 +187,7 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
                 <div className="flex flex-wrap gap-3">
                   {internship.documents?.offer_letter && (
                     <a href={internship.documents.offer_letter} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition-all">
-                      <FileText className="w-4 h-4 text-blue-500" />
+                      <FileText className={`w-4 h-4 ${theme.accentText}`} />
                       Offer Letter
                       <ExternalLink className="w-3 h-3 ml-1 text-slate-400" />
                     </a>
@@ -198,7 +222,7 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
                 </div>
                 <div className="pt-2 mt-2 border-t border-slate-200 flex justify-between text-slate-700 font-bold">
                   <span>Total:</span>
-                  <span className="text-indigo-600">{calculateDuration(internship.start_date, internship.end_date, internship.status)}</span>
+                  <span className={theme.accentText}>{calculateDuration(internship.start_date, internship.end_date, internship.status)}</span>
                 </div>
               </div>
             </section>
@@ -231,7 +255,7 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
                     <div key={index} className="space-y-1.5 text-sm pb-3 border-b border-slate-100 last:border-0 last:pb-0">
                       <div className="font-bold text-slate-900">{mentor.name || 'Not Provided'}</div>
                       {mentor.email && (
-                        <a href={`mailto:${mentor.email}`} className="flex items-center gap-2 text-slate-600 hover:text-indigo-600 transition-colors">
+                        <a href={`mailto:${mentor.email}`} className={`flex items-center gap-2 text-slate-600 ${theme.accentHover} transition-colors`}>
                           <Mail className="w-3.5 h-3.5 text-slate-400" />
                           {mentor.email}
                         </a>

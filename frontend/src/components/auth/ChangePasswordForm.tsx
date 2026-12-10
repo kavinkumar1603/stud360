@@ -4,7 +4,8 @@ import { useApp } from '../../context/AppContext';
 import { KeyRound, Eye, EyeOff, Loader2 } from 'lucide-react';
 
 export const ChangePasswordForm: React.FC = () => {
-  const { addToast } = useApp();
+  const { addToast, role } = useApp();
+  const isAdvisor = role === 'ADVISOR';
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -64,9 +65,9 @@ export const ChangePasswordForm: React.FC = () => {
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+    <div className={`bg-white border ${isAdvisor ? 'border-[#DCEEEB]' : 'border-[#ECEAF8]'} rounded-3xl p-6 space-y-4`}>
       <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-        <KeyRound className="w-4 h-4 text-purple-600" />
+        <KeyRound className={`w-4 h-4 ${isAdvisor ? 'text-[#0D9488]' : 'text-[#7C69EF]'}`} />
         Change Password
       </h3>
 
@@ -129,7 +130,11 @@ export const ChangePasswordForm: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-bold hover:bg-blue-700 focus:ring-4 focus:ring-blue-600/20 outline-none disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className={`px-5 py-2.5 text-white rounded-full text-xs font-bold focus:ring-4 outline-none disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer transition-all ${
+              isAdvisor
+                ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:opacity-95 shadow-md shadow-teal-600/20 focus:ring-[#0D9488]/20'
+                : 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 shadow-md shadow-violet-500/20 focus:ring-[#7C69EF]/20'
+            }`}
           >
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Update Password'}
           </button>

@@ -16,8 +16,7 @@ import {
   Clock,
   FileText,
   Filter,
-  ArrowRight,
-  Sparkles,
+  ArrowUpRight,
   Download
 } from 'lucide-react';
 
@@ -169,15 +168,15 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
     <div className="space-y-6 max-w-7xl mx-auto pb-20">
       
       {/* Page Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-6 rounded-3xl border border-[#DCEEEB] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-[#EFF9F7] text-[#0D9488] flex items-center justify-center font-bold">
               <Briefcase className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">Student Internships</h1>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
+              <h1 className="text-xl font-bold text-slate-900 tracking-tight">Student Internships</h1>
+              <p className="text-xs text-slate-400 font-medium mt-0.5">
                 Monitor and verify industry internships, practical training, and work experience of students
               </p>
             </div>
@@ -188,9 +187,9 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           <button
             onClick={exportToCSV}
             disabled={filteredInternships.length === 0}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-all cursor-pointer shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white text-xs font-semibold hover:opacity-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-teal-600/20"
           >
-            <Download className="w-4 h-4 text-slate-500" />
+            <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
           </button>
         </div>
@@ -198,55 +197,55 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
 
       {/* KPI Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Cohort Records</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-black text-slate-900">{totalCohort}</span>
-            <span className="text-xs font-semibold text-slate-500">Total</span>
+            <span className="text-3xl font-extrabold text-slate-900">{totalCohort}</span>
+            <span className="text-xs font-semibold text-slate-400">Total</span>
           </div>
         </div>
 
-        <div className="p-5 bg-amber-50/50 rounded-2xl border border-amber-100 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-amber-600">
+        <div className="p-5 bg-[#EFF9F7] rounded-3xl border border-[#CBECE6] flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#0D9488]">
             <span className="text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
             <Clock className="w-4 h-4" />
           </div>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-black text-amber-700">{ongoingCount}</span>
-            <span className="text-xs font-semibold text-amber-600">Active</span>
+            <span className="text-3xl font-extrabold text-[#0F766E]">{ongoingCount}</span>
+            <span className="text-xs font-semibold text-[#0D9488]">Active</span>
           </div>
         </div>
 
-        <div className="p-5 bg-emerald-50/50 rounded-2xl border border-emerald-100 shadow-xs flex flex-col justify-between">
+        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
           <div className="flex items-center justify-between text-emerald-600">
             <span className="text-[11px] font-bold uppercase tracking-wider">Completed</span>
             <CheckCircle2 className="w-4 h-4" />
           </div>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-black text-emerald-700">{completedCount}</span>
+            <span className="text-3xl font-extrabold text-emerald-700">{completedCount}</span>
             <span className="text-xs font-semibold text-emerald-600">Finished</span>
           </div>
         </div>
 
-        <div className="p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100 shadow-xs flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">Internal Training</span>
+        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider">Internal Training</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-black text-indigo-700">{internalCount}</span>
-            <span className="text-xs font-semibold text-indigo-600">In-house</span>
+            <span className="text-3xl font-extrabold text-slate-900">{internalCount}</span>
+            <span className="text-xs font-semibold text-slate-400">In-house</span>
           </div>
         </div>
 
-        <div className="p-5 bg-purple-50/50 rounded-2xl border border-purple-100 shadow-xs flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-purple-600 uppercase tracking-wider">External Industry</span>
+        <div className="p-5 bg-white rounded-3xl border border-[#DCEEEB] flex flex-col justify-between">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">External Industry</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-black text-purple-700">{externalCount}</span>
-            <span className="text-xs font-semibold text-purple-600">Industry</span>
+            <span className="text-3xl font-extrabold text-slate-900">{externalCount}</span>
+            <span className="text-xs font-semibold text-slate-400">Industry</span>
           </div>
         </div>
       </div>
 
       {/* Search and Filters Bar */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+      <div className="bg-white p-5 rounded-3xl border border-[#DCEEEB] space-y-4">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
           
           {/* Search Box */}
@@ -257,12 +256,12 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               placeholder="Search by student, roll no, company, skills..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-full text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488] transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
               >
                 Clear
               </button>
@@ -270,23 +269,23 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           </div>
 
           {/* Cohort Scoping Toggle */}
-          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-stretch md:self-auto">
+          <div className="flex items-center gap-1 bg-[#EFF9F7] border border-[#CBECE6] p-1 rounded-full self-stretch md:self-auto">
             <button
               onClick={() => setScopeFilter('COHORT')}
-              className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 scopeFilter === 'COHORT'
-                  ? 'bg-white text-amber-800 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0D9488] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-[#0F766E]'
               }`}
             >
               My Cohort ({totalCohort})
             </button>
             <button
               onClick={() => setScopeFilter('ALL')}
-              className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 scopeFilter === 'ALL'
-                  ? 'bg-white text-amber-800 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0D9488] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-[#0F766E]'
               }`}
             >
               All Students ({(internships || []).length})
@@ -304,10 +303,10 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               <button
                 key={s}
                 onClick={() => setStatusFilter(s)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   statusFilter === s
-                    ? 'bg-amber-600 text-white font-bold shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#0D9488] text-white font-bold shadow-2xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-[#EFF9F7] hover:text-[#0F766E]'
                 }`}
               >
                 {s === 'ALL' ? 'All Status' : s}
@@ -322,10 +321,10 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               <button
                 key={t}
                 onClick={() => setTypeFilter(t)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   typeFilter === t
-                    ? 'bg-amber-600 text-white font-bold shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#0D9488] text-white font-bold shadow-2xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-[#EFF9F7] hover:text-[#0F766E]'
                 }`}
               >
                 {t === 'ALL' ? 'All Types' : t}
@@ -339,7 +338,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
             <select
               value={locationTypeFilter}
               onChange={(e) => setLocationTypeFilter(e.target.value)}
-              className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:border-amber-500"
+              className="px-3.5 py-1.5 bg-slate-50 border border-slate-200 rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488]"
             >
               <option value="ALL">All Modes</option>
               <option value="On-site">On-site</option>
@@ -353,9 +352,9 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
 
       {/* Internship Cards Grid */}
       {filteredInternships.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-16 text-center flex flex-col items-center justify-center shadow-xs">
-          <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center mb-4">
-            <Briefcase className="w-8 h-8 text-slate-300" />
+        <div className="bg-white border border-dashed border-[#CBECE6] rounded-3xl p-16 text-center flex flex-col items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-[#EFF9F7] flex items-center justify-center mb-4">
+            <Briefcase className="w-8 h-8 text-[#0D9488]" />
           </div>
           <h3 className="text-base font-bold text-slate-900 mb-1">No internships found</h3>
           <p className="text-xs text-slate-500 max-w-md">
@@ -371,7 +370,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                 setTypeFilter('ALL');
                 setLocationTypeFilter('ALL');
               }}
-              className="mt-4 px-4 py-2 bg-amber-50 text-amber-700 text-xs font-bold rounded-xl hover:bg-amber-100 transition-colors"
+              className="mt-4 px-5 py-2 bg-[#EFF9F7] text-[#0F766E] text-xs font-bold rounded-full hover:bg-[#DFF3EF] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -388,16 +387,16 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               <div
                 key={item.id}
                 onClick={() => onSelectInternship(item)}
-                className="bg-white rounded-2xl border border-slate-200 hover:border-amber-400/80 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col overflow-hidden group"
+                className="bg-white rounded-3xl border border-[#DCEEEB] hover:border-[#5EEAD4] transition-all cursor-pointer flex flex-col overflow-hidden group"
               >
                 {/* Student Banner Header */}
-                <div className="p-4 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-3">
+                <div className="p-4 bg-[#F5FCFB] border-b border-[#E6F7F5] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-[#0D9488] text-white font-bold text-xs flex items-center justify-center shrink-0">
                       {st.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900 truncate group-hover:text-amber-700 transition-colors">
+                      <p className="text-xs font-bold text-slate-900 truncate group-hover:text-[#0F766E] transition-colors">
                         {st.name}
                       </p>
                       <p className="text-[11px] text-slate-500 font-medium truncate">
@@ -405,8 +404,8 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                       </p>
                     </div>
                   </div>
-                  <div className="w-7 h-7 rounded-full bg-white border border-slate-200/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-amber-600 shrink-0">
-                    <ArrowRight className="w-3.5 h-3.5" />
+                  <div className="w-8 h-8 rounded-full border border-[#CBECE6] bg-white flex items-center justify-center text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white transition-colors shrink-0">
+                    <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
 
@@ -415,25 +414,25 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                   <div>
                     {/* Status & Type Badges */}
                     <div className="flex items-center gap-1.5 flex-wrap mb-2.5">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFF9F7] text-[#0F766E]">
                         {item.internship_type}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                         item.status === 'Completed'
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/50'
-                          : 'bg-amber-50 text-amber-700 border border-amber-200/50'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-amber-50 text-amber-700'
                       }`}>
                         {item.status}
                       </span>
                       {item.location_type && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">
                           {item.location_type}
                         </span>
                       )}
                     </div>
 
                     {/* Internship Title */}
-                    <h3 className="text-base font-extrabold text-slate-900 group-hover:text-amber-800 transition-colors line-clamp-1 mb-1">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0F766E] transition-colors line-clamp-1 mb-1">
                       {item.title}
                     </h3>
 
@@ -447,7 +446,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="text-slate-400 hover:text-amber-600 ml-1"
+                          className="text-slate-400 hover:text-[#0D9488] ml-1"
                         >
                           <ExternalLink className="w-3 h-3" />
                         </a>
@@ -462,11 +461,11 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                         <Calendar className="w-3.5 h-3.5 text-slate-400" />
                         <span>{item.start_date}</span>
                         <span>→</span>
-                        <span className={item.status === 'Ongoing' ? 'text-amber-600 font-semibold' : 'text-slate-700'}>
+                        <span className={item.status === 'Ongoing' ? 'text-[#0D9488] font-semibold' : 'text-slate-700'}>
                           {item.status === 'Ongoing' ? 'Present' : item.end_date || 'N/A'}
                         </span>
                       </div>
-                      <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                      <span className="text-[11px] font-bold text-[#0F766E] bg-[#EFF9F7] px-2.5 py-0.5 rounded-full">
                         {durationStr}
                       </span>
                     </div>
@@ -485,17 +484,17 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                     {/* Documents Indicator */}
                     {hasDocs && (
                       <div className="flex items-center gap-1.5 text-[11px] text-slate-500 pt-1">
-                        <FileText className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                        <span>Documents attached:</span>
+                        <FileText className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                        <span>Docs:</span>
                         <div className="flex items-center gap-1">
                           {item.documents?.offer_letter && (
-                            <span className="px-1.5 py-0.2 bg-blue-50 text-blue-700 rounded text-[9px] font-bold">Offer</span>
+                            <span className="px-2 py-0.5 bg-[#EFF9F7] text-[#0F766E] rounded-full text-[9px] font-bold">Offer</span>
                           )}
                           {item.documents?.completion_certificate && (
-                            <span className="px-1.5 py-0.2 bg-emerald-50 text-emerald-700 rounded text-[9px] font-bold">Cert</span>
+                            <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full text-[9px] font-bold">Cert</span>
                           )}
                           {item.documents?.internship_report && (
-                            <span className="px-1.5 py-0.2 bg-purple-50 text-purple-700 rounded text-[9px] font-bold">Report</span>
+                            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-full text-[9px] font-bold">Report</span>
                           )}
                         </div>
                       </div>
@@ -504,9 +503,9 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                 </div>
 
                 {/* Footer Action */}
-                <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-800 group-hover:bg-amber-50/50 transition-colors">
+                <div className="px-5 py-3 bg-[#F5FCFB] border-t border-[#E6F7F5] flex items-center justify-between text-xs font-bold text-[#0F766E] group-hover:bg-[#EFF9F7] transition-colors">
                   <span>View Details & Verification</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-amber-600 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#0D9488]" />
                 </div>
               </div>
             );

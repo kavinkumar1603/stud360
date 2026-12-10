@@ -6,17 +6,18 @@ import {
   LayoutDashboard,
   FileText,
   Users,
-  Clock,
-  User,
-  RotateCcw,
   Calendar,
   Menu,
   X,
   LogOut,
   ShieldCheck,
-  Briefcase
+  Briefcase,
+  User,
+  Bell,
+  ChevronLeft,
+  ChevronRight,
+  CheckSquare
 } from 'lucide-react';
-import { AcademicYear, Semester } from '../types';
 
 export type NavTab =
   | 'student_dashboard'
@@ -49,290 +50,457 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
     role,
     logout,
     academicYear,
-    setAcademicYear,
     semester,
-    setSemester,
     currentStudent,
-    setCurrentStudent,
     currentAdvisor,
-    setCurrentAdvisor,
     students,
-    advisors,
     odRequests,
     leaveApplications,
     internships,
-    resetToDefaultData
+    deadlines
   } = useApp();
 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
+  const isAdvisor = role === 'ADVISOR';
   const isTutor = currentAdvisor?.title === 'tutor';
+
+  // Role-specific theme tokens (Student = Violet/Indigo, Advisor = Teal/Emerald)
+  const theme = isAdvisor
+    ? {
+        sidebarBg: 'bg-[#EFF9F7]',
+        sidebarBorder: 'border-[#D7EFEA]',
+        brandBg: 'bg-[#0F766E]',
+        brandSubtitle: 'text-[#0D9488]',
+        activePill:
+          'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-md shadow-teal-600/20 font-semibold',
+        inactiveItem:
+          'text-slate-600 hover:bg-[#DFF3EF] hover:text-[#0F766E]',
+        inactiveIcon: 'text-slate-500',
+        badgeActive: 'bg-white/20 text-white',
+        badgeInactive: 'bg-[#CCFBF1] text-[#0F766E]',
+        avatarBg: 'bg-[#0D9488]',
+        modePillBg: 'bg-[#E0F5F2] border-[#CBECE6]',
+        modePillActive: 'bg-[#0D9488] text-white shadow-sm',
+        bellDot: 'bg-rose-500'
+      }
+    : {
+        sidebarBg: 'bg-[#F5F4FE]',
+        sidebarBorder: 'border-[#E6E3FC]',
+        brandBg: 'bg-[#18181B]',
+        brandSubtitle: 'text-[#7C69EF]',
+        activePill:
+          'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] text-white shadow-md shadow-violet-500/25 font-semibold',
+        inactiveItem:
+          'text-slate-600 hover:bg-[#EAE7FD] hover:text-[#4F3CC9]',
+        inactiveIcon: 'text-slate-500',
+        badgeActive: 'bg-white/20 text-white',
+        badgeInactive: 'bg-[#E8E4FC] text-[#5B45D6]',
+        avatarBg: 'bg-[#7C69EF]',
+        modePillBg: 'bg-[#EAE7FD] border-[#DDD8FB]',
+        modePillActive: 'bg-[#7C69EF] text-white shadow-sm',
+        bellDot: 'bg-rose-500'
+      };
 
   // Check if a student belongs to the tutor's cohort/batch
   const isBatchStudent = (studentId: string, studentRoll?: string) => {
     if (!currentAdvisor) return false;
-    if (studentId && students.some(s => s.id === studentId && (s.tutor_id === currentAdvisor.id || s.advisor_id === currentAdvisor.id))) return true;
-    const s = students.find(st => st.id === studentId);
+    if (
+      studentId &&
+      students.some(
+        (s) =>
+          s.id === studentId &&
+          (s.tutor_id === currentAdvisor.id || s.advisor_id === currentAdvisor.id)
+      )
+    ) {
+      return true;
+    }
+    const s = students.find((st) => st.id === studentId);
     const roll = (studentRoll || s?.roll_no || '').trim().toUpperCase();
     if (roll && currentAdvisor.email) {
-      if (currentAdvisor.email.includes('kirubakaran') && /^24CS0(7[1-9]|8[0-9]|9[0-4])$/.test(roll)) return true;
-      if (currentAdvisor.email.includes('geetha') && (/^24CS0(9[5-9])$/.test(roll) || /^24CS1(0[1-9]|1[0-9]|20)$/.test(roll))) return true;
+      if (
+        currentAdvisor.email.includes('kirubakaran') &&
+        /^24CS0(7[1-9]|8[0-9]|9[0-4])$/.test(roll)
+      ) {
+        return true;
+      }
+      if (
+        currentAdvisor.email.includes('geetha') &&
+        (/^24CS0(9[5-9])$/.test(roll) || /^24CS1(0[1-9]|1[0-9]|20)$/.test(roll))
+      ) {
+        return true;
+      }
     }
     return false;
   };
 
-  const isBatchOD = (od: any) => {
-    if (isBatchStudent(od.student_id, od.student_roll)) return true;
-    if (Array.isArray(od.team_members) && od.team_members.some((m: any) => isBatchStudent(m.student_id, m.roll_no))) return true;
-    return false;
-  };
-
-  // Pending OD count for badge
+  // Pending counts for badges
   const pendingODCount = (odRequests || []).filter(
     (od) => od.advisor_status === 'PENDING'
   ).length;
 
-  const pendingLeaveCount = (leaveApplications || []).filter(
-    (l) => {
-      if (l.tutor_status === 'APPROVED' || l.advisor_status === 'APPROVED') return false;
-      if (l.tutor_id === currentAdvisor.id && l.tutor_status === 'PENDING') return true;
-      if (isBatchStudent(l.student_id, l.student_roll) && l.tutor_status === 'PENDING') return true;
-      if (l.advisor_id === currentAdvisor.id && l.advisor_status === 'PENDING') return true;
-      return false;
-    }
-  ).length;
+  const pendingLeaveCount = (leaveApplications || []).filter((l) => {
+    if (l.tutor_status === 'APPROVED' || l.advisor_status === 'APPROVED') return false;
+    if (l.tutor_id === currentAdvisor.id && l.tutor_status === 'PENDING') return true;
+    if (isBatchStudent(l.student_id, l.student_roll) && l.tutor_status === 'PENDING') return true;
+    if (l.advisor_id === currentAdvisor.id && l.advisor_status === 'PENDING') return true;
+    return false;
+  }).length;
 
   const isCohortInternship = (internship: any) => {
     if (!currentAdvisor) return false;
-    if (internship.student_advisor_id === currentAdvisor.id || internship.student_tutor_id === currentAdvisor.id) return true;
+    if (
+      internship.student_advisor_id === currentAdvisor.id ||
+      internship.student_tutor_id === currentAdvisor.id
+    ) {
+      return true;
+    }
     if (isBatchStudent(internship.student_id, internship.student_roll)) return true;
-    if (students.some(s => s.id === internship.student_id && (s.advisor_id === currentAdvisor.id || s.tutor_id === currentAdvisor.id))) return true;
+    if (
+      students.some(
+        (s) =>
+          s.id === internship.student_id &&
+          (s.advisor_id === currentAdvisor.id || s.tutor_id === currentAdvisor.id)
+      )
+    ) {
+      return true;
+    }
     return false;
   };
-  const cohortInternships = (internships || []).filter(isCohortInternship);
-  const activeInternshipsCount = cohortInternships.length;
+  const activeInternshipsCount = (internships || []).filter(isCohortInternship).length;
+
+  // Student notification count (pending ODs + upcoming deadlines)
+  const studentPendingODs = (odRequests || []).filter(
+    (od) =>
+      (od.student_id === currentStudent?.id ||
+        od.team_members?.some((m) => m.student_id === currentStudent?.id)) &&
+      od.advisor_status === 'PENDING'
+  ).length;
+
+  const upcomingDeadlinesCount = (deadlines || []).filter((d) => {
+    if (d.advisor_id !== currentStudent?.advisor_id) return false;
+    const due = new Date(d.due_date);
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return due >= now;
+  }).length;
+
+  const notificationCount = isAdvisor
+    ? pendingODCount + pendingLeaveCount
+    : studentPendingODs + upcomingDeadlinesCount;
 
   const handleNavClick = (tab: NavTab) => {
     setActiveTab(tab);
     setMobileSidebarOpen(false);
   };
 
+  const displayName = isAdvisor
+    ? currentAdvisor?.name || 'Advisor'
+    : currentStudent?.name || 'Student';
+  const firstName = displayName.split(' ')[0];
+  const displaySub = isAdvisor
+    ? currentAdvisor?.email || `${currentAdvisor?.department || ''} Faculty`
+    : currentStudent?.email || currentStudent?.roll_no || '';
+  const initials = displayName
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((n) => n[0]?.toUpperCase())
+    .join('');
+
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-slate-900 font-sans">
-      
+    <div className="flex min-h-screen lg:h-screen lg:overflow-hidden bg-[#FFFFFF] text-slate-900 font-sans">
       {/* Mobile Sidebar Overlay */}
       {mobileSidebarOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden"
           onClick={() => setMobileSidebarOpen(false)}
         />
       )}
 
-      {/* Left Sidebar Navigation */}
+      {/* Left Sidebar Navigation (FinSet-inspired soft tinted rail) */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-white border-r border-slate-200/80 flex flex-col transition-transform duration-200 shrink-0 ${
-          mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        }`}
+        className={`fixed lg:relative top-0 left-0 z-50 h-screen ${theme.sidebarBg} border-r ${theme.sidebarBorder} flex flex-col transition-all duration-200 shrink-0 ${
+          sidebarCollapsed ? 'lg:w-20' : 'w-64'
+        } ${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
+        {/* Collapse Toggle Button on Right Border (Desktop) */}
+        <button
+          onClick={() => setSidebarCollapsed((prev) => !prev)}
+          title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="hidden lg:flex absolute -right-3.5 top-16 w-7 h-7 rounded-full bg-white border border-slate-200 shadow-sm items-center justify-center text-slate-500 hover:text-slate-900 transition-colors cursor-pointer z-50"
+        >
+          {sidebarCollapsed ? (
+            <ChevronRight className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronLeft className="w-3.5 h-3.5" />
+          )}
+        </button>
+
         {/* Brand Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+        <div
+          className={`px-5 pt-6 pb-5 flex items-center ${
+            sidebarCollapsed ? 'lg:justify-center lg:px-2' : 'justify-between'
+          }`}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`w-10 h-10 ${theme.brandBg} rounded-2xl flex items-center justify-center text-white shadow-sm shrink-0`}
+            >
               <GraduationCap className="w-5 h-5" />
             </div>
-            <div>
-              <h1 className="text-base font-extrabold tracking-tight text-slate-900">AcademicHub</h1>
-              <p className="text-[10px] text-blue-600 font-bold uppercase tracking-wider">
-                {role === 'STUDENT' ? 'Student Portal' : 'Advisor Portal'}
-              </p>
-            </div>
+            {!sidebarCollapsed && (
+              <div className="min-w-0">
+                <h1 className="text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+                  Stud360
+                </h1>
+                <p
+                  className={`text-[10px] ${theme.brandSubtitle} font-bold uppercase tracking-wider mt-1`}
+                >
+                  {isAdvisor
+                    ? isTutor
+                      ? 'Tutor Portal'
+                      : 'Advisor Portal'
+                    : 'Student Portal'}
+                </p>
+              </div>
+            )}
           </div>
           <button
             onClick={() => setMobileSidebarOpen(false)}
-            className="lg:hidden p-1 text-slate-400 hover:text-slate-600"
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Sidebar Navigation Items */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-6">
-          
-          {/* STUDENT PORTAL SECTION (Available to Student & Advisor) */}
-          <div className="space-y-1">
-            <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-              {role === 'STUDENT' ? 'Student Menu' : 'Student View Mode'}
-            </div>
+        <div className="flex-1 overflow-y-auto px-3.5 py-2 space-y-1.5">
+          {role === 'STUDENT' && (
+            <>
+              <button
+                id="nav-student-dashboard"
+                onClick={() => handleNavClick('student_dashboard')}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'student_dashboard'
+                    ? theme.activePill
+                    : theme.inactiveItem
+                }`}
+              >
+                <LayoutDashboard
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'student_dashboard' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>Dashboard</span>}
+              </button>
 
-            {role === 'STUDENT' && (
-              <>
-                <button
-                  id="nav-student-dashboard"
-                  onClick={() => handleNavClick('student_dashboard')}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'student_dashboard'
-                      ? 'bg-blue-600 text-white shadow-sm font-bold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+              <button
+                id="nav-student-requests"
+                onClick={() => handleNavClick('student_requests')}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'student_requests'
+                    ? theme.activePill
+                    : theme.inactiveItem
+                }`}
+              >
+                <FileText
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'student_requests' ? 'text-white' : theme.inactiveIcon
                   }`}
-                >
-                  <LayoutDashboard className={`w-4 h-4 ${activeTab === 'student_dashboard' ? 'text-white' : 'text-slate-400'}`} />
-                  <span>Dashboard</span>
-                </button>
+                />
+                {!sidebarCollapsed && <span>My OD Requests</span>}
+              </button>
 
+              <button
+                id="nav-student-leaves"
+                onClick={() => handleNavClick('student_leaves')}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'student_leaves'
+                    ? theme.activePill
+                    : theme.inactiveItem
+                }`}
+              >
+                <Calendar
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'student_leaves' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>My Leaves</span>}
+              </button>
+
+              <button
+                id="nav-student-internships"
+                onClick={() => handleNavClick('student_internships')}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'student_internships'
+                    ? theme.activePill
+                    : theme.inactiveItem
+                }`}
+              >
+                <Briefcase
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'student_internships' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>My Internships</span>}
+              </button>
+
+              {currentStudent?.is_representative && (
                 <button
-                  id="nav-student-requests"
-                  onClick={() => handleNavClick('student_requests')}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'student_requests'
-                      ? 'bg-blue-600 text-white shadow-sm font-bold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  id="nav-student-rep-dashboard"
+                  onClick={() => handleNavClick('student_rep_dashboard')}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                    sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                  } ${
+                    activeTab === 'student_rep_dashboard'
+                      ? theme.activePill
+                      : theme.inactiveItem
                   }`}
                 >
-                  <FileText className={`w-4 h-4 ${activeTab === 'student_requests' ? 'text-white' : 'text-slate-400'}`} />
-                  <span>My OD Requests</span>
-                </button>
-                <button
-                  id="nav-student-leaves"
-                  onClick={() => handleNavClick('student_leaves')}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'student_leaves'
-                      ? 'bg-blue-600 text-white shadow-sm font-bold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                >
-                  <Briefcase className={`w-4 h-4 ${activeTab === 'student_leaves' ? 'text-white' : 'text-slate-400'}`} />
-                  <span>My Leaves</span>
-                </button>
-                <button
-                  id="nav-student-internships"
-                  onClick={() => handleNavClick('student_internships')}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'student_internships'
-                      ? 'bg-blue-600 text-white shadow-sm font-bold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                >
-                  <Briefcase className={`w-4 h-4 ${activeTab === 'student_internships' ? 'text-white' : 'text-slate-400'}`} />
-                  <span>My Internships</span>
-                </button>
-                
-                {currentStudent?.is_representative && (
-                  <button
-                    id="nav-student-rep-dashboard"
-                    onClick={() => handleNavClick('student_rep_dashboard')}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  <Users
+                    className={`w-[18px] h-[18px] shrink-0 ${
                       activeTab === 'student_rep_dashboard'
-                        ? 'bg-blue-600 text-white shadow-sm font-bold'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'text-white'
+                        : theme.inactiveIcon
                     }`}
-                  >
-                    <Users className={`w-4 h-4 ${activeTab === 'student_rep_dashboard' ? 'text-white' : 'text-slate-400'}`} />
-                    <span>Class Dashboard</span>
-                  </button>
-                )}
-                <button
-                  id="nav-student-profile"
-                  onClick={() => handleNavClick('student_profile')}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'student_profile'
-                      ? 'bg-blue-600 text-white shadow-sm font-bold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                >
-                  <User className={`w-4 h-4 ${activeTab === 'student_profile' ? 'text-white' : 'text-slate-400'}`} />
-                  <span>Profile Settings</span>
+                  />
+                  {!sidebarCollapsed && <span>Class Dashboard</span>}
                 </button>
-              </>
-            )}
-          </div>
+              )}
 
-          {/* ADVISOR TOOLS SECTION - STRICT RBAC: ONLY visible when role === 'ADVISOR' */}
+              <button
+                id="nav-student-profile"
+                onClick={() => handleNavClick('student_profile')}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'student_profile'
+                    ? theme.activePill
+                    : theme.inactiveItem
+                }`}
+              >
+                <User
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'student_profile' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>Profile Settings</span>}
+              </button>
+            </>
+          )}
+
           {role === 'ADVISOR' && (
-            <div className="space-y-1 pt-2 border-t border-slate-100">
-              <div className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-widest text-amber-600 flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>{currentAdvisor?.title === 'tutor' ? 'Tutor Admin Tools' : 'Advisor Admin Tools'}</span>
-              </div>
-
+            <>
               <button
                 id="nav-advisor-dashboard"
                 onClick={() => handleNavClick('advisor_dashboard')}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
                   activeTab === 'advisor_dashboard'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
+                    ? theme.activePill
+                    : theme.inactiveItem
                 }`}
               >
-                <LayoutDashboard className={`w-4 h-4 ${activeTab === 'advisor_dashboard' ? 'text-white' : 'text-amber-500'}`} />
-                <span>{currentAdvisor?.title === 'tutor' ? 'Tutor Dashboard' : 'Advisor Dashboard'}</span>
+                <LayoutDashboard
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'advisor_dashboard' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && (
+                  <span>{isTutor ? 'Tutor Dashboard' : 'Advisor Dashboard'}</span>
+                )}
               </button>
 
               <button
                 id="nav-advisor-students"
                 onClick={() => handleNavClick('advisor_students')}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
                   activeTab === 'advisor_students'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
+                    ? theme.activePill
+                    : theme.inactiveItem
                 }`}
               >
-                <Users className={`w-4 h-4 ${activeTab === 'advisor_students' ? 'text-white' : 'text-amber-500'}`} />
-                <span>My Students Cohort</span>
-              </button>
-
-              <button
-                id="nav-advisor-deadlines"
-                onClick={() => handleNavClick('advisor_deadlines')}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  activeTab === 'advisor_deadlines'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
-                }`}
-              >
-                <Calendar className={`w-4 h-4 ${activeTab === 'advisor_deadlines' ? 'text-white' : 'text-amber-500'}`} />
-                <span>Manage Deadlines</span>
-              </button>
-
-              <button
-                id="nav-advisor-leaves"
-                onClick={() => handleNavClick('advisor_leaves')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  activeTab === 'advisor_leaves'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Briefcase className={`w-4 h-4 ${activeTab === 'advisor_leaves' ? 'text-white' : 'text-amber-500'}`} />
-                  <span>Leave Applications</span>
-                </div>
-                {pendingLeaveCount > 0 && (
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    activeTab === 'advisor_leaves' ? 'bg-white text-amber-800' : 'bg-amber-100 text-amber-800'
-                  }`}>
-                    {pendingLeaveCount}
-                  </span>
-                )}
+                <Users
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'advisor_students' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>My Students Cohort</span>}
               </button>
 
               <button
                 id="nav-advisor-requests"
                 onClick={() => handleNavClick('advisor_requests')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
                   activeTab === 'advisor_requests'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
+                    ? theme.activePill
+                    : theme.inactiveItem
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <FileText className={`w-4 h-4 ${activeTab === 'advisor_requests' ? 'text-white' : 'text-amber-500'}`} />
-                  <span>OD Applications</span>
+                <div className="flex items-center gap-3 min-w-0">
+                  <FileText
+                    className={`w-[18px] h-[18px] shrink-0 ${
+                      activeTab === 'advisor_requests' ? 'text-white' : theme.inactiveIcon
+                    }`}
+                  />
+                  {!sidebarCollapsed && <span className="truncate">OD Applications</span>}
                 </div>
-                {pendingODCount > 0 && (
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    activeTab === 'advisor_requests' ? 'bg-white text-amber-800' : 'bg-amber-100 text-amber-800'
-                  }`}>
+                {!sidebarCollapsed && pendingODCount > 0 && (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      activeTab === 'advisor_requests'
+                        ? theme.badgeActive
+                        : theme.badgeInactive
+                    }`}
+                  >
                     {pendingODCount}
+                  </span>
+                )}
+              </button>
+
+              <button
+                id="nav-advisor-leaves"
+                onClick={() => handleNavClick('advisor_leaves')}
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'advisor_leaves'
+                    ? theme.activePill
+                    : theme.inactiveItem
+                }`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <Calendar
+                    className={`w-[18px] h-[18px] shrink-0 ${
+                      activeTab === 'advisor_leaves' ? 'text-white' : theme.inactiveIcon
+                    }`}
+                  />
+                  {!sidebarCollapsed && <span className="truncate">Leave Applications</span>}
+                </div>
+                {!sidebarCollapsed && pendingLeaveCount > 0 && (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      activeTab === 'advisor_leaves'
+                        ? theme.badgeActive
+                        : theme.badgeInactive
+                    }`}
+                  >
+                    {pendingLeaveCount}
                   </span>
                 )}
               </button>
@@ -340,145 +508,218 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               <button
                 id="nav-advisor-proofs"
                 onClick={() => handleNavClick('advisor_proofs')}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
                   activeTab === 'advisor_proofs'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
+                    ? theme.activePill
+                    : theme.inactiveItem
                 }`}
               >
-                <FileText className={`w-4 h-4 ${activeTab === 'advisor_proofs' ? 'text-white' : 'text-amber-500'}`} />
-                <span>Proof Submissions</span>
+                <CheckSquare
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'advisor_proofs' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>Proof Submissions</span>}
               </button>
 
               <button
                 id="nav-advisor-internships"
                 onClick={() => handleNavClick('advisor_internships')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
                   activeTab === 'advisor_internships'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
+                    ? theme.activePill
+                    : theme.inactiveItem
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <Briefcase className={`w-4 h-4 ${activeTab === 'advisor_internships' ? 'text-white' : 'text-amber-500'}`} />
-                  <span>Student Internships</span>
+                <div className="flex items-center gap-3 min-w-0">
+                  <Briefcase
+                    className={`w-[18px] h-[18px] shrink-0 ${
+                      activeTab === 'advisor_internships' ? 'text-white' : theme.inactiveIcon
+                    }`}
+                  />
+                  {!sidebarCollapsed && <span className="truncate">Student Internships</span>}
                 </div>
-                {activeInternshipsCount > 0 && (
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    activeTab === 'advisor_internships' ? 'bg-white text-amber-800' : 'bg-amber-100 text-amber-800'
-                  }`}>
+                {!sidebarCollapsed && activeInternshipsCount > 0 && (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      activeTab === 'advisor_internships'
+                        ? theme.badgeActive
+                        : theme.badgeInactive
+                    }`}
+                  >
                     {activeInternshipsCount}
                   </span>
                 )}
               </button>
 
               <button
-                id="nav-advisor-profile"
-                onClick={() => handleNavClick('advisor_profile')}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  activeTab === 'advisor_profile'
-                    ? 'bg-amber-600 text-white shadow-sm font-bold'
-                    : 'text-slate-600 hover:bg-amber-50 hover:text-amber-900'
+                id="nav-advisor-deadlines"
+                onClick={() => handleNavClick('advisor_deadlines')}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'advisor_deadlines'
+                    ? theme.activePill
+                    : theme.inactiveItem
                 }`}
               >
-                <User className={`w-4 h-4 ${activeTab === 'advisor_profile' ? 'text-white' : 'text-amber-500'}`} />
-                <span>Profile Settings</span>
+                <Calendar
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'advisor_deadlines' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>Manage Deadlines</span>}
               </button>
-            </div>
-          )}
 
+              <button
+                id="nav-advisor-profile"
+                onClick={() => handleNavClick('advisor_profile')}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-full text-[13px] transition-all cursor-pointer ${
+                  sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  activeTab === 'advisor_profile'
+                    ? theme.activePill
+                    : theme.inactiveItem
+                }`}
+              >
+                <User
+                  className={`w-[18px] h-[18px] shrink-0 ${
+                    activeTab === 'advisor_profile' ? 'text-white' : theme.inactiveIcon
+                  }`}
+                />
+                {!sidebarCollapsed && <span>Profile Settings</span>}
+              </button>
+            </>
+          )}
         </div>
 
-        {/* User Card Footer */}
-        <div className="p-4 border-t border-slate-100 bg-slate-50 space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">
-              {role === 'STUDENT' ? currentStudent.name?.split(' ').map(n=>n[0]).join('') || 'S' : 'RV'}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold text-slate-900 truncate">
-                {role === 'STUDENT' ? currentStudent.name || 'Loading...' : currentAdvisor.name || 'Loading...'}
-              </p>
-              <p className="text-[11px] text-slate-500 truncate">
-                {role === 'STUDENT' ? currentStudent.roll_no || '' : `${currentAdvisor.department || ''} Advisor`}
-              </p>
-            </div>
+        {/* Bottom Utility Links & Portal Pill (FinSet-inspired) */}
+        <div className="p-4 space-y-3">
+          <div className="space-y-1">
+            <button
+              id="btn-sidebar-signout"
+              onClick={logout}
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-[13px] font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50/80 transition-all cursor-pointer ${
+                sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+              }`}
+            >
+              <LogOut className="w-[18px] h-[18px] shrink-0" />
+              {!sidebarCollapsed && <span>Log out</span>}
+            </button>
           </div>
 
-          <button
-            id="btn-sidebar-signout"
-            onClick={logout}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-slate-200 text-slate-600 hover:text-red-600 hover:bg-red-50 hover:border-red-200 text-xs font-semibold transition-all cursor-pointer"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
-          </button>
+          {!sidebarCollapsed && (
+            <div
+              className={`inline-flex items-center gap-1.5 p-1 rounded-full border ${theme.modePillBg}`}
+            >
+              <span
+                className={`px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 ${theme.modePillActive}`}
+              >
+                {isAdvisor ? (
+                  <>
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    {isTutor ? 'Tutor' : 'Advisor'}
+                  </>
+                ) : (
+                  <>
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    Student
+                  </>
+                )}
+              </span>
+              <span className="px-2.5 py-1 text-[11px] font-semibold text-slate-500">
+                {semester}
+              </span>
+            </div>
+          )}
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        
-        {/* Top Bar Header */}
-        <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
-          
-          <div className="flex items-center gap-3">
+      <div className="flex-1 min-w-0 flex flex-col bg-[#FFFFFF] lg:h-screen lg:overflow-y-auto">
+        {/* Top Bar Header (FinSet clean greeting + circular action icons + profile pill) */}
+        <header className="px-4 sm:px-8 pt-5 pb-3 bg-[#FFFFFF] flex items-center justify-between gap-4 sticky top-0 z-30 border-b border-slate-100/80">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+              className="lg:hidden p-2 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            {/* Academic Context Selector Pill */}
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-700">
-              <Calendar className="w-3.5 h-3.5 text-slate-500" />
-              <span className="text-xs font-semibold text-slate-800">
-                AY {academicYear}
-              </span>
-              <span className="text-slate-300">•</span>
-              <span className="text-xs font-semibold text-slate-800">
-                {semester}
-              </span>
+            <div className="min-w-0">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 truncate">
+                Welcome back, {firstName}!
+              </h2>
+              <p className="text-xs text-slate-400 font-medium truncate">
+                {isAdvisor
+                  ? `Manage your ${isTutor ? 'batch' : 'cohort'} approvals and student records • AY ${academicYear}`
+                  : `Track your OD requests, leaves, and internships • AY ${academicYear}`}
+              </p>
             </div>
           </div>
 
-          {/* Right Header User Profile & Switcher */}
-          <div className="flex items-center gap-3">
-            
-            {/* User Profile Info */}
-            <div className="hidden sm:flex items-center gap-2 text-right">
-              <div>
-                <p className="text-xs font-bold text-slate-900">
-                  {role === 'STUDENT' ? currentStudent.name || 'Loading...' : currentAdvisor.name || 'Loading...'}
-                </p>
-                <p className="text-[10px] text-slate-500 font-medium">
-                  {role === 'STUDENT' ? `Student • ${currentStudent.department || ''}` : `Senior Faculty Advisor`}
-                </p>
-              </div>
-              <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
-                {role === 'STUDENT' ? currentStudent.name?.[0] || 'S' : 'R'}
-              </div>
-            </div>
-
-            {/* Sign Out Button */}
+          {/* Right Header Actions: Notification Bell + User Profile Pill */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
-              onClick={logout}
-              title="Sign Out"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
+              onClick={() =>
+                handleNavClick(
+                  isAdvisor
+                    ? isTutor
+                      ? 'advisor_leaves'
+                      : 'advisor_requests'
+                    : 'student_requests'
+                )
+              }
+              title={
+                isAdvisor
+                  ? `${notificationCount} pending approvals`
+                  : `${notificationCount} active items`
+              }
+              className="relative w-10 h-10 rounded-full border border-slate-200/90 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
             >
-              <LogOut className="w-4 h-4" />
+              <Bell className="w-4 h-4" />
+              {notificationCount > 0 && (
+                <span
+                  className={`absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full ${theme.bellDot} text-white text-[10px] font-bold flex items-center justify-center`}
+                >
+                  {notificationCount > 9 ? '9+' : notificationCount}
+                </span>
+              )}
             </button>
 
+            {/* User Profile Pill */}
+            <button
+              onClick={() =>
+                handleNavClick(isAdvisor ? 'advisor_profile' : 'student_profile')
+              }
+              className="hidden sm:flex items-center gap-2.5 pl-1.5 pr-4 py-1 rounded-full border border-slate-200/90 bg-white hover:bg-slate-50 transition-colors cursor-pointer text-left"
+            >
+              <div
+                className={`w-8 h-8 rounded-full ${theme.avatarBg} text-white flex items-center justify-center font-bold text-xs shrink-0`}
+              >
+                {initials || 'U'}
+              </div>
+              <div className="min-w-0 max-w-[160px]">
+                <p className="text-xs font-bold text-slate-900 truncate leading-tight">
+                  {displayName}
+                </p>
+                <p className="text-[10px] text-slate-400 font-medium truncate">
+                  {displaySub}
+                </p>
+              </div>
+            </button>
           </div>
-
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 px-4 sm:px-8 py-6 max-w-[1400px] w-full mx-auto">
           {children}
         </main>
-
       </div>
     </div>
   );

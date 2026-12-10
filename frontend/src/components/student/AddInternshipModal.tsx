@@ -86,16 +86,16 @@ export const AddInternshipModal: React.FC<AddInternshipModalProps> = ({ isOpen, 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col my-auto">
+      <div className="bg-white rounded-3xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col my-auto border border-[#ECEAF8]">
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
+            <div className="w-10 h-10 bg-[#F5F4FE] rounded-2xl flex items-center justify-center text-[#7C69EF]">
               <Briefcase className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900">{internshipToEdit ? 'Edit Internship' : 'Add Internship'}</h2>
-              <p className="text-xs text-slate-500 font-medium">Record your professional experience</p>
+              <p className="text-xs text-slate-400 font-medium">Record your professional experience</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-full transition-colors">
@@ -121,7 +121,7 @@ export const AddInternshipModal: React.FC<AddInternshipModalProps> = ({ isOpen, 
                         onClick={() => setInternshipType(type)}
                         className={`flex-1 py-2 text-sm font-semibold rounded-md transition-all ${
                           internshipType === type
-                            ? 'bg-white text-indigo-600 shadow-sm border border-slate-200/50'
+                            ? 'bg-white text-[#7C69EF] shadow-sm border border-[#E6E3FC]'
                             : 'text-slate-500 hover:text-slate-700'
                         }`}
                       >
@@ -272,7 +272,7 @@ export const AddInternshipModal: React.FC<AddInternshipModalProps> = ({ isOpen, 
                  <button
                    type="button"
                    onClick={() => setMentors([...mentors, { name: '', email: '', contact: '' }])}
-                   className="flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2 py-1 rounded transition-colors"
+                   className="flex items-center gap-1 text-xs font-bold text-[#634FE2] hover:text-[#4F3CC9] bg-[#F5F4FE] hover:bg-[#EAE7FD] px-3 py-1.5 rounded-full transition-colors cursor-pointer"
                  >
                    <Plus className="w-3 h-3" /> Add Mentor
                  </button>
@@ -428,7 +428,7 @@ export const AddInternshipModal: React.FC<AddInternshipModalProps> = ({ isOpen, 
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-5 py-2.5 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors"
+            className="px-5 py-2.5 rounded-full text-xs font-bold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -436,7 +436,7 @@ export const AddInternshipModal: React.FC<AddInternshipModalProps> = ({ isOpen, 
             type="submit"
             form="internship-form"
             disabled={isSubmitting || !title || !organization || !startDate || (status === 'Completed' && !endDate)}
-            className="px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
+            className="px-6 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-md shadow-violet-500/20 cursor-pointer"
           >
             {isSubmitting ? (
               <span className="animate-pulse">Saving...</span>

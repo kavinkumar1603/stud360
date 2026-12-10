@@ -77,22 +77,22 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
       </button>
 
       {/* Main OD Info Card */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+      <div className="bg-white border border-[#ECEAF8] rounded-3xl p-6 space-y-6">
         
         {/* Title Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-100">
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
               {(currentOD.od_category || 'External') === 'Internal' ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold uppercase bg-[#F5F4FE] text-[#634FE2] border border-[#DDD6FE]">
                   <Building2 className="w-3.5 h-3.5" /> Internal OD
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-purple-50 text-purple-700 border border-purple-200">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold uppercase bg-[#EFEFFE] text-[#7C69EF] border border-[#DDD6FE]">
                   <Globe className="w-3.5 h-3.5" /> External OD
                 </span>
               )}
-              <span className="px-2.5 py-0.5 rounded text-xs font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="px-3 py-0.5 rounded-full text-xs font-bold uppercase bg-slate-100 text-slate-700">
                 {currentOD.request_type} OD
               </span>
               <span className="text-xs text-slate-400">
@@ -114,7 +114,7 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
               Date Range
             </span>
             <div className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-blue-500" />
+              <Calendar className="w-4 h-4 text-[#7C69EF]" />
               {formatDateRange(currentOD.from_date, currentOD.to_date)}
             </div>
           </div>
@@ -126,7 +126,7 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
             <div className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
               {(currentOD.od_category || 'External') === 'Internal' ? (
                 <>
-                  <Building2 className="w-4 h-4 text-indigo-600" />
+                  <Building2 className="w-4 h-4 text-[#634FE2]" />
                   <span>Internal (On Campus)</span>
                 </>
               ) : (
@@ -224,11 +224,11 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
       </div>
 
       {/* Participation Proof Submission */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <div className="bg-white border border-[#ECEAF8] rounded-3xl p-6 space-y-4">
         
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Upload className="w-5 h-5 text-blue-600" />
+            <Upload className="w-5 h-5 text-[#7C69EF]" />
             <h2 className="text-base font-bold text-slate-900">
               Participation Proof Submission
             </h2>
@@ -241,7 +241,7 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
         {(myProofStatus === 'OPEN' || myProofStatus === 'REJECTED') && (
           <form onSubmit={handleSubmitProof} className="space-y-4 pt-2">
             {myProofStatus === 'REJECTED' && (
-              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2">
+              <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold">Proof Rejected by Advisor.</span> Please upload a revised, valid drive link containing your attendance certificate or photos.
@@ -249,7 +249,7 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
               </div>
             )}
 
-            <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 text-xs text-blue-900">
+            <div className="p-4 rounded-2xl bg-[#F5F4FE] border border-[#DDD6FE] text-xs text-[#4F3CC9]">
               Your OD has been approved! Please paste your certificate/participation Drive link below for advisor verification.
             </div>
 
@@ -300,9 +300,9 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
                 type="submit"
                 id="btn-submit-proof"
                 disabled={!isLinkValid || isSubmittingProof}
-                className={`px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-md transition-all flex items-center gap-2 ${
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow-md transition-all flex items-center gap-2 ${
                   isLinkValid && !isSubmittingProof
-                    ? 'bg-blue-600 hover:bg-blue-700 cursor-pointer active:scale-98'
+                    ? 'bg-gradient-to-r from-[#7C69EF] to-[#634FE2] hover:opacity-95 cursor-pointer shadow-violet-500/20'
                     : 'bg-slate-300 text-slate-500 cursor-not-allowed'
                 }`}
               >
@@ -346,7 +346,7 @@ export const ODDetailView: React.FC<ODDetailViewProps> = ({ odRequest, onBack })
                 href={myProofLink}
                 target="_blank"
                 rel="noreferrer"
-                className="text-blue-600 underline font-medium flex items-center gap-1 break-all"
+                className="text-[#634FE2] underline font-medium flex items-center gap-1 break-all"
               >
                 <span>{myProofLink}</span>
                 <ExternalLink className="w-3 h-3 shrink-0" />
