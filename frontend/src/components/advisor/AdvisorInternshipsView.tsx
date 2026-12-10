@@ -358,10 +358,10 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               <button
                 key={a}
                 onClick={() => setApprovalFilter(a)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   approvalFilter === a
-                    ? 'bg-amber-600 text-white font-bold shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#0D9488] text-white font-bold shadow-2xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-[#EFF9F7] hover:text-[#0F766E]'
                 }`}
               >
                 {a === 'ALL' ? 'All' : a.charAt(0) + a.slice(1).toLowerCase()}
