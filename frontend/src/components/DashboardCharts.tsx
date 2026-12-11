@@ -1,6 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  PieChart,
+  Pie,
+  Cell
+} from 'recharts';
 
 export interface MonthlyFlowDatum {
   month: string;
@@ -25,106 +37,84 @@ export const ActivityBarChart: React.FC<ActivityBarChartProps> = ({
   secondaryLabel,
   tooltipBgBorder = 'border-slate-200'
 }) => {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-
-  const maxVal = Math.max(
-    4,
-    ...data.map((d) => Math.max(d.primary, d.secondary))
-  );
-  const yTicks = [maxVal, Math.ceil(maxVal * 0.66), Math.ceil(maxVal * 0.33), 0];
-
   return (
-    <div className="relative w-full h-[220px] flex flex-col justify-end select-none">
-      {/* Gridlines + Y-axis labels */}
-      <div className="relative flex-1 flex">
-        <div className="flex flex-col justify-between pr-3 pb-6 text-[11px] font-medium text-slate-400 text-right w-8 shrink-0">
-          {yTicks.map((t, i) => (
-            <span key={i} className="leading-none">
-              {t}
-            </span>
-          ))}
-        </div>
-
-        {/* Plot Area */}
-        <div className="relative flex-1 flex flex-col justify-between pb-6">
-          {/* Dashed Horizontal Gridlines */}
-          <div className="absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between pointer-events-none">
-            {yTicks.map((_, i) => (
-              <div
-                key={i}
-                className="w-full border-b border-dashed border-slate-100"
-              />
-            ))}
-          </div>
-
-          {/* Bars */}
-          <div className="relative z-10 flex-1 flex items-end justify-between gap-2 sm:gap-4 px-2">
-            {data.map((item, idx) => {
-              const primaryPct = Math.round((item.primary / maxVal) * 100);
-              const secondaryPct = Math.round((item.secondary / maxVal) * 100);
-              const isHovered = hoveredIdx === idx;
-
+    <div className="w-full h-[230px]">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart
+          data={data}
+          barGap={6}
+          barCategoryGap="28%"
+          margin={{ top: 10, right: 8, left: -18, bottom: 0 }}
+        >
+          <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#F1F5F9" />
+          <XAxis
+            dataKey="month"
+            axisLine={{ stroke: '#E2E8F0' }}
+            tickLine={false}
+            dy={6}
+            tick={{ fill: '#64748B', fontSize: 11, fontWeight: 500 }}
+          />
+          <YAxis
+            allowDecimals={false}
+            axisLine={false}
+            tickLine={false}
+            tick={{ fill: '#94A3B8', fontSize: 11, fontWeight: 500 }}
+          />
+          <Tooltip
+            cursor={{ fill: '#F8FAFC', radius: 8 }}
+            content={({ active, payload, label }) => {
+              if (!active || !payload?.length) return null;
+              const pVal = Number(payload[0]?.value ?? 0);
+              const sVal = Number(payload[1]?.value ?? 0);
               return (
                 <div
-                  key={item.month}
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  onMouseLeave={() => setHoveredIdx(null)}
-                  className="relative flex-1 h-full flex items-end justify-center gap-1.5 group cursor-pointer"
+                  className={`bg-white/95 backdrop-blur-xs border ${tooltipBgBorder} rounded-2xl px-3.5 py-2.5 shadow-lg text-xs space-y-1.5 min-w-[130px]`}
                 >
-                  {/* Floating Tooltip Pill */}
-                  {isHovered && (
-                    <div
-                      className={`absolute -top-3 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-white border ${tooltipBgBorder} rounded-full px-3 py-1 shadow-md text-[11px] font-bold text-slate-800 flex items-center gap-2 pointer-events-none`}
-                    >
-                      <span style={{ color: primaryColor }}>
-                        {item.primary} {primaryLabel}
-                      </span>
-                      <span className="text-slate-300">•</span>
-                      <span className="text-slate-500">
-                        {item.secondary} {secondaryLabel}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Primary Bar */}
-                  <div
-                    className="w-3 sm:w-4 rounded-full transition-all duration-300"
-                    style={{
-                      height: `${Math.max(primaryPct, item.primary > 0 ? 10 : 4)}%`,
-                      backgroundColor: primaryColor,
-                      opacity: hoveredIdx === null || isHovered ? 1 : 0.65
-                    }}
-                  />
-
-                  {/* Secondary Bar */}
-                  <div
-                    className="w-3 sm:w-4 rounded-full transition-all duration-300"
-                    style={{
-                      height: `${Math.max(secondaryPct, item.secondary > 0 ? 10 : 4)}%`,
-                      backgroundColor: secondaryColor,
-                      opacity: hoveredIdx === null || isHovered ? 1 : 0.65
-                    }}
-                  />
+                  <p className="font-bold text-slate-900 border-b border-slate-100 pb-1">
+                    {label}
+                  </p>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+                      <span
+                        className="w-2 h-2 rounded-full"
+                        style={{ backgroundColor: primaryColor }}
+                      />
+                      {primaryLabel}
+                    </span>
+                    <span className="font-bold text-slate-900">{pVal}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+                      <span
+                        className="w-2 h-2 rounded-full"
+                        style={{ backgroundColor: secondaryColor }}
+                      />
+                      {secondaryLabel}
+                    </span>
+                    <span className="font-bold text-slate-900">{sVal}</span>
+                  </div>
                 </div>
               );
-            })}
-          </div>
-
-          {/* X-axis Month Labels */}
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-2">
-            {data.map((item, idx) => (
-              <span
-                key={item.month}
-                className={`flex-1 text-center text-[11px] font-medium transition-colors ${
-                  hoveredIdx === idx ? 'text-slate-900 font-bold' : 'text-slate-400'
-                }`}
-              >
-                {item.month}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+            }}
+          />
+          <Bar
+            dataKey="primary"
+            name={primaryLabel}
+            fill={primaryColor}
+            radius={[6, 6, 0, 0]}
+            maxBarSize={22}
+            animationDuration={450}
+          />
+          <Bar
+            dataKey="secondary"
+            name={secondaryLabel}
+            fill={secondaryColor}
+            radius={[6, 6, 0, 0]}
+            maxBarSize={22}
+            animationDuration={450}
+          />
+        </BarChart>
+      </ResponsiveContainer>
     </div>
   );
 };
@@ -146,50 +136,46 @@ export const BreakdownDonutChart: React.FC<BreakdownDonutChartProps> = ({
   totalLabel,
   totalValue
 }) => {
-  const size = 154;
-  const strokeWidth = 18;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-
-  const total = segments.reduce((acc, s) => acc + s.value, 0) || 1;
-  const gap = segments.length > 1 ? 10 : 0;
-
-  let cumulativeOffset = 0;
+  const sum = segments.reduce((acc, s) => acc + s.value, 0) || 1;
 
   return (
-    <div className="relative w-[154px] h-[154px] shrink-0">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="#F1F5F9"
-          strokeWidth={strokeWidth}
-        />
-        {segments.map((seg) => {
-          const rawLen = (seg.value / total) * circumference;
-          const dashLen = Math.max(0, rawLen - gap);
-          const dashOffset = -cumulativeOffset;
-          cumulativeOffset += rawLen;
-
-          return (
-            <circle
-              key={seg.name}
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={strokeWidth}
-              strokeDasharray={`${dashLen} ${circumference}`}
-              strokeDashoffset={dashOffset}
-              strokeLinecap="round"
-              className="transition-all duration-500"
-            />
-          );
-        })}
-      </svg>
+    <div className="relative w-[164px] h-[164px] shrink-0">
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart>
+          <Pie
+            data={segments}
+            dataKey="value"
+            nameKey="name"
+            cx="50%"
+            cy="50%"
+            innerRadius={50}
+            outerRadius={72}
+            paddingAngle={segments.length > 1 ? 3 : 0}
+            cornerRadius={6}
+            stroke="none"
+            animationDuration={450}
+          >
+            {segments.map((entry) => (
+              <Cell key={entry.name} fill={entry.color} />
+            ))}
+          </Pie>
+          <Tooltip
+            content={({ active, payload }) => {
+              if (!active || !payload?.length) return null;
+              const item = payload[0];
+              const val = Number(item.value ?? 0);
+              const pct = Math.round((val / sum) * 100);
+              return (
+                <div className="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3 py-1.5 shadow-lg text-xs font-semibold text-slate-800 whitespace-nowrap">
+                  <span>{item.name}: </span>
+                  <span className="font-extrabold text-slate-900">{val}</span>
+                  <span className="text-slate-400 ml-1">({pct}%)</span>
+                </div>
+              );
+            }}
+          />
+        </PieChart>
+      </ResponsiveContainer>
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
         <span className="text-[10px] font-medium text-slate-400">{totalLabel}</span>
         <span className="text-xl font-extrabold text-slate-900 leading-tight">

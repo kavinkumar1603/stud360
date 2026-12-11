@@ -72,20 +72,20 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
   // Role-specific theme tokens (Student = Violet/Indigo, Advisor = Teal/Emerald)
   const theme = isAdvisor
     ? {
-        sidebarBg: 'bg-[#EFF9F7]',
-        sidebarBorder: 'border-[#D7EFEA]',
-        brandBg: 'bg-[#0F766E]',
-        brandSubtitle: 'text-[#0D9488]',
+        sidebarBg: 'bg-[#FAF6F2]',
+        sidebarBorder: 'border-[#E8D8C8]',
+        brandBg: 'bg-[#78350F]',
+        brandSubtitle: 'text-[#92400E]',
         activePill:
-          'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-md shadow-teal-600/20 font-semibold',
+          'bg-gradient-to-r from-[#92400E] to-[#78350F] text-white shadow-md shadow-amber-800/20 font-semibold',
         inactiveItem:
-          'text-slate-600 hover:bg-[#DFF3EF] hover:text-[#0F766E]',
+          'text-slate-600 hover:bg-[#EFE3D5] hover:text-[#78350F]',
         inactiveIcon: 'text-slate-500',
         badgeActive: 'bg-white/20 text-white',
-        badgeInactive: 'bg-[#CCFBF1] text-[#0F766E]',
-        avatarBg: 'bg-[#0D9488]',
-        modePillBg: 'bg-[#E0F5F2] border-[#CBECE6]',
-        modePillActive: 'bg-[#0D9488] text-white shadow-sm',
+        badgeInactive: 'bg-[#F3EAE1] text-[#78350F]',
+        avatarBg: 'bg-[#92400E]',
+        modePillBg: 'bg-[#F3EAE1] border-[#E8D8C8]',
+        modePillActive: 'bg-[#92400E] text-white shadow-sm',
         bellDot: 'bg-rose-500'
       }
     : {

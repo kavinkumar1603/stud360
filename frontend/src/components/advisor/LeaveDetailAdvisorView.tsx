@@ -140,7 +140,7 @@ export const LeaveDetailAdvisorView: React.FC<LeaveDetailAdvisorViewProps> = ({ 
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
           <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-            <Briefcase className="w-5 h-5 text-teal-600" />
+            <Briefcase className="w-5 h-5 text-amber-800" />
             Leave Request Details
           </h2>
           <div className="flex items-center gap-3">
@@ -168,7 +168,7 @@ export const LeaveDetailAdvisorView: React.FC<LeaveDetailAdvisorViewProps> = ({ 
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-100">
             <div className="space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 text-[10px] font-extrabold uppercase tracking-widest border border-teal-100">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 text-[10px] font-extrabold uppercase tracking-widest border border-amber-100">
                   <Briefcase className="w-3.5 h-3.5" />
                   {currentLeave.leave_type} Leave
                 </span>
@@ -176,7 +176,7 @@ export const LeaveDetailAdvisorView: React.FC<LeaveDetailAdvisorViewProps> = ({ 
                   {currentLeave.scholar_type}
                 </span>
                 {tutorName && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFF9F7] text-[#0F766E] text-[10px] font-bold uppercase tracking-widest border border-[#CBECE6]">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF6F2] text-[#78350F] text-[10px] font-bold uppercase tracking-widest border border-[#E8D8C8]">
                     <UserCheck className="w-3.5 h-3.5" />
                     Tutor: {tutorName}
                   </span>
@@ -251,7 +251,7 @@ export const LeaveDetailAdvisorView: React.FC<LeaveDetailAdvisorViewProps> = ({ 
                   disabled={isActionPending}
                   className="peer sr-only"
                 />
-                <div className={`w-5 h-5 border-2 rounded-md transition-colors ${currentLeave.is_informed ? 'bg-teal-500 border-teal-500' : 'bg-white border-slate-300 group-hover:border-teal-400'}`}></div>
+                <div className={`w-5 h-5 border-2 rounded-md transition-colors ${currentLeave.is_informed ? 'bg-amber-700 border-amber-700' : 'bg-white border-slate-300 group-hover:border-amber-700'}`}></div>
                 {currentLeave.is_informed && <CheckCircle2 className="absolute text-white w-4 h-4 pointer-events-none" />}
               </div>
               <span className="text-sm font-semibold text-slate-700 select-none">

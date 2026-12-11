@@ -65,9 +65,9 @@ export const ChangePasswordForm: React.FC = () => {
   };
 
   return (
-    <div className={`bg-white border ${isAdvisor ? 'border-[#DCEEEB]' : 'border-[#DCE8FD]'} rounded-3xl p-6 space-y-4`}>
+    <div className={`bg-white border ${isAdvisor ? 'border-[#E8D8C8]' : 'border-[#DCE8FD]'} rounded-3xl p-6 space-y-4`}>
       <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-        <KeyRound className={`w-4 h-4 ${isAdvisor ? 'text-[#0D9488]' : 'text-[#2563EB]'}`} />
+        <KeyRound className={`w-4 h-4 ${isAdvisor ? 'text-[#92400E]' : 'text-[#2563EB]'}`} />
         Change Password
       </h3>
 
@@ -132,7 +132,7 @@ export const ChangePasswordForm: React.FC = () => {
             disabled={isLoading}
             className={`px-5 py-2.5 text-white rounded-full text-xs font-bold focus:ring-4 outline-none disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer transition-all ${
               isAdvisor
-                ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:opacity-95 shadow-md shadow-teal-600/20 focus:ring-[#0D9488]/20'
+                ? 'bg-gradient-to-r from-[#92400E] to-[#78350F] hover:opacity-95 shadow-md shadow-amber-800/20 focus:ring-[#92400E]/20'
                 : 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:opacity-95 shadow-md shadow-blue-500/20 focus:ring-[#2563EB]/20'
             }`}
           >

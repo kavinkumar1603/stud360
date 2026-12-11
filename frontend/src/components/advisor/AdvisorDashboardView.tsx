@@ -207,15 +207,15 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
   // Donut Chart Data
   const breakdownData = useMemo(() => {
     const items = [
-      { name: 'Approved ODs', value: approvedODs.length, color: '#0D9488' },
+      { name: 'Approved ODs', value: approvedODs.length, color: '#92400E' },
       { name: 'Pending Queue', value: pendingODs.length + pendingLeaves.length, color: '#F59E0B' },
-      { name: 'Leaves', value: cohortLeaves.length, color: '#5EEAD4' },
+      { name: 'Leaves', value: cohortLeaves.length, color: '#D6B89C' },
       { name: 'Internships', value: cohortInternships.length, color: '#0F172A' }
     ];
     const hasAny = items.some((i) => i.value > 0);
     return hasAny
       ? items.filter((i) => i.value > 0)
-      : [{ name: 'No Records', value: 1, color: '#CCFBF1' }];
+      : [{ name: 'No Records', value: 1, color: '#F3EAE1' }];
   }, [
     approvedODs.length,
     pendingODs.length,
@@ -235,7 +235,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200/90 bg-white text-xs font-semibold text-slate-700">
-            <Calendar className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+            <Calendar className="w-3.5 h-3.5 text-[#92400E] shrink-0" />
             <select
               value={academicYear}
               onChange={(e) => setAcademicYear(e.target.value)}
@@ -254,7 +254,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
               value={semester}
               onChange={(e) => setSemester(e.target.value)}
               aria-label="Semester"
-              className="bg-transparent font-semibold text-[#0F766E] focus:outline-none cursor-pointer"
+              className="bg-transparent font-semibold text-[#78350F] focus:outline-none cursor-pointer"
             >
               <option value="ALL">All Semesters</option>
               {SEMESTERS.map((sem) => (
@@ -269,7 +269,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
               </span>
             )}
           </div>
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#EFF9F7] text-xs font-semibold text-[#0F766E]">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAF6F2] text-xs font-semibold text-[#78350F]">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>{isTutor ? 'Tutor Cohort View' : 'Advisor Cohort View'}</span>
           </div>
@@ -280,12 +280,12 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
             onClick={() => onNavigateTab('students')}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-slate-200/90 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
           >
-            <Users className="w-3.5 h-3.5 text-[#0D9488]" />
+            <Users className="w-3.5 h-3.5 text-[#92400E]" />
             <span>My Students ({myStudentIds.length})</span>
           </button>
           <button
             onClick={() => onNavigateTab(isTutor ? 'leaves' : 'requests')}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:opacity-95 text-white text-xs font-semibold shadow-md shadow-teal-600/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#92400E] to-[#78350F] hover:opacity-95 text-white text-xs font-semibold shadow-md shadow-amber-800/20 transition-all cursor-pointer"
           >
             <Clock className="w-3.5 h-3.5" />
             <span>Review Pending ({primaryPendingCount})</span>
@@ -298,13 +298,13 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
         {/* Card 1: Pending Approvals */}
         <div
           onClick={() => onNavigateTab(isTutor ? 'leaves' : 'requests')}
-          className="bg-white border border-[#DCEEEB] rounded-3xl p-5 hover:border-[#99F6E4] transition-all cursor-pointer group"
+          className="bg-white border border-[#E8D8C8] rounded-3xl p-5 hover:border-[#E8D8C8] transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-semibold text-slate-700">
               Pending {isTutor ? 'Leaves' : 'Approvals'}
             </span>
-            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#EFF9F7] group-hover:text-[#0D9488] group-hover:border-[#99F6E4] transition-colors">
+            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#FAF6F2] group-hover:text-[#92400E] group-hover:border-[#E8D8C8] transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </div>
@@ -331,11 +331,11 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
         {/* Card 2: OD Applications */}
         <div
           onClick={() => onNavigateTab('all_requests')}
-          className="bg-white border border-[#DCEEEB] rounded-3xl p-5 hover:border-[#99F6E4] transition-all cursor-pointer group"
+          className="bg-white border border-[#E8D8C8] rounded-3xl p-5 hover:border-[#E8D8C8] transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-semibold text-slate-700">OD Applications</span>
-            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#EFF9F7] group-hover:text-[#0D9488] group-hover:border-[#99F6E4] transition-colors">
+            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#FAF6F2] group-hover:text-[#92400E] group-hover:border-[#E8D8C8] transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </div>
@@ -358,11 +358,11 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
         {/* Card 3: Leave Applications */}
         <div
           onClick={() => onNavigateTab('all_leaves')}
-          className="bg-white border border-[#DCEEEB] rounded-3xl p-5 hover:border-[#99F6E4] transition-all cursor-pointer group"
+          className="bg-white border border-[#E8D8C8] rounded-3xl p-5 hover:border-[#E8D8C8] transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-semibold text-slate-700">Leave Applications</span>
-            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#EFF9F7] group-hover:text-[#0D9488] group-hover:border-[#99F6E4] transition-colors">
+            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#FAF6F2] group-hover:text-[#92400E] group-hover:border-[#E8D8C8] transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </div>
@@ -373,7 +373,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
             <span className="text-lg font-bold text-slate-300">.reqs</span>
           </div>
           <div className="mt-3 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EFF9F7] text-[#0F766E] text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FAF6F2] text-[#78350F] text-[11px] font-bold">
               {approvedLeaves.length} cleared
             </span>
             <span className="text-[11px] text-slate-400 font-medium">
@@ -385,11 +385,11 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
         {/* Card 4: Student Internships */}
         <div
           onClick={() => onNavigateTab('internships')}
-          className="bg-white border border-[#DCEEEB] rounded-3xl p-5 hover:border-[#99F6E4] transition-all cursor-pointer group"
+          className="bg-white border border-[#E8D8C8] rounded-3xl p-5 hover:border-[#E8D8C8] transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-semibold text-slate-700">Internships</span>
-            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#EFF9F7] group-hover:text-[#0D9488] group-hover:border-[#99F6E4] transition-colors">
+            <span className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 group-hover:bg-[#FAF6F2] group-hover:text-[#92400E] group-hover:border-[#E8D8C8] transition-colors">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </div>
@@ -400,7 +400,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
             <span className="text-lg font-bold text-slate-300">.log</span>
           </div>
           <div className="mt-3 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 text-[#0D9488] text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-[#92400E] text-[11px] font-bold">
               {ongoingInternships.length} ongoing
             </span>
             <span className="text-[11px] text-slate-400 font-medium">
@@ -413,17 +413,17 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
       {/* Row 2: Asymmetric Charts (Cohort Request Flow + Breakdown Donut) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left 8 cols: Cohort Request Flow */}
-        <div className="lg:col-span-8 bg-white border border-[#DCEEEB] rounded-3xl p-6 flex flex-col justify-between">
+        <div className="lg:col-span-8 bg-white border border-[#E8D8C8] rounded-3xl p-6 flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div className="flex items-center gap-5">
               <h3 className="text-base font-bold text-slate-900">Cohort request flow</h3>
               <div className="flex items-center gap-4 text-xs font-medium text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0D9488]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#92400E]" />
                   OD Requests
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#5EEAD4]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#D6B89C]" />
                   Leaves
                 </span>
               </div>
@@ -439,21 +439,21 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
 
           <ActivityBarChart
             data={monthlyChartData}
-            primaryColor="#0D9488"
-            secondaryColor="#5EEAD4"
+            primaryColor="#92400E"
+            secondaryColor="#D6B89C"
             primaryLabel="OD"
             secondaryLabel="Leave"
-            tooltipBgBorder="border-[#CBECE6]"
+            tooltipBgBorder="border-[#E8D8C8]"
           />
         </div>
 
         {/* Right 4 cols: Cohort Breakdown Donut */}
-        <div className="lg:col-span-4 bg-white border border-[#DCEEEB] rounded-3xl p-6 flex flex-col justify-between">
+        <div className="lg:col-span-4 bg-white border border-[#E8D8C8] rounded-3xl p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-base font-bold text-slate-900">Cohort overview</h3>
             <button
               onClick={() => onNavigateTab('all_requests')}
-              className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-[#EFF9F7] hover:text-[#0D9488] transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-[#FAF6F2] hover:text-[#92400E] transition-colors cursor-pointer"
             >
               <ArrowUpRight className="w-4 h-4" />
             </button>
@@ -484,7 +484,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
       {/* Row 3: Recent Cohort Activity Table + Cohort Clearance Progress */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left 8 cols: Recent Cohort Activity Table */}
-        <div className="lg:col-span-8 bg-white border border-[#DCEEEB] rounded-3xl p-6">
+        <div className="lg:col-span-8 bg-white border border-[#E8D8C8] rounded-3xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 className="text-base font-bold text-slate-900">Recent cohort activity</h3>
             <div className="flex flex-wrap items-center gap-2">
@@ -495,7 +495,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                     onClick={() => setTableFilter(tab)}
                     className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                       tableFilter === tab
-                        ? 'bg-[#EFF9F7] text-[#0F766E] font-bold'
+                        ? 'bg-[#FAF6F2] text-[#78350F] font-bold'
                         : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
@@ -541,7 +541,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#EFF9F7] text-[10px] font-bold uppercase tracking-wider text-[#0F766E]">
+                    <tr className="bg-[#FAF6F2] text-[10px] font-bold uppercase tracking-wider text-[#78350F]">
                       <th className="py-2.5 px-4 rounded-l-xl">Student</th>
                       <th className="py-2.5 px-3">Role & Org</th>
                       <th className="py-2.5 px-3">Type</th>
@@ -560,7 +560,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                               ? onSelectInternship(item)
                               : onNavigateTab('internships')
                           }
-                          className="hover:bg-[#F5FCFB] transition-colors cursor-pointer"
+                          className="hover:bg-[#FDFBF9] transition-colors cursor-pointer"
                         >
                           <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">
                             {studentName}
@@ -576,7 +576,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                               className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                                 item.status === 'Completed'
                                   ? 'bg-emerald-50 text-emerald-700'
-                                  : 'bg-[#EFF9F7] text-[#0F766E]'
+                                  : 'bg-[#FAF6F2] text-[#78350F]'
                               }`}
                             >
                               {item.status}
@@ -611,7 +611,7 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-[#EFF9F7] text-[10px] font-bold uppercase tracking-wider text-[#0F766E]">
+                      <tr className="bg-[#FAF6F2] text-[10px] font-bold uppercase tracking-wider text-[#78350F]">
                         <th className="py-2.5 px-4 rounded-l-xl">Student</th>
                         <th className="py-2.5 px-3">Category / Event</th>
                         <th className="py-2.5 px-3">Submitted</th>
@@ -644,11 +644,11 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                               if (isLeave) onSelectLeaveRequest?.(req as LeaveApplication);
                               else onSelectODRequest(req as ODRequest);
                             }}
-                            className="hover:bg-[#F5FCFB] transition-colors cursor-pointer"
+                            className="hover:bg-[#FDFBF9] transition-colors cursor-pointer"
                           >
                             <td className="py-3.5 px-4">
                               <div className="flex items-center gap-2.5">
-                                <span className="w-7 h-7 rounded-full bg-[#EFF9F7] text-[#0D9488] flex items-center justify-center shrink-0">
+                                <span className="w-7 h-7 rounded-full bg-[#FAF6F2] text-[#92400E] flex items-center justify-center shrink-0">
                                   <User className="w-3.5 h-3.5" />
                                 </span>
                                 <span className="font-bold text-slate-900 whitespace-nowrap">
@@ -695,13 +695,13 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
         </div>
 
         {/* Right 4 cols: Cohort Clearance Progress (FinSet "Saving goals" style) */}
-        <div className="lg:col-span-4 bg-white border border-[#DCEEEB] rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <div className="lg:col-span-4 bg-white border border-[#E8D8C8] rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-slate-900">Cohort metrics</h3>
               <button
                 onClick={() => onNavigateTab('students')}
-                className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-[#EFF9F7] hover:text-[#0D9488] transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-[#FAF6F2] hover:text-[#92400E] transition-colors cursor-pointer"
               >
                 <ArrowUpRight className="w-4 h-4" />
               </button>
@@ -715,9 +715,9 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                     {approvedODs.length}/{cohortODs.length}
                   </span>
                 </div>
-                <div className="w-full h-5 rounded-full bg-[#E6F7F5] overflow-hidden p-0.5">
+                <div className="w-full h-5 rounded-full bg-[#F5EDE4] overflow-hidden p-0.5">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] flex items-center justify-end pr-2 text-[10px] font-bold text-white transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#92400E] to-[#78350F] flex items-center justify-end pr-2 text-[10px] font-bold text-white transition-all duration-500"
                     style={{ width: `${Math.max(odApprovalRate, 14)}%` }}
                   >
                     {odApprovalRate}%
@@ -732,9 +732,9 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                     {approvedLeaves.length}/{cohortLeaves.length}
                   </span>
                 </div>
-                <div className="w-full h-5 rounded-full bg-[#E6F7F5] overflow-hidden p-0.5">
+                <div className="w-full h-5 rounded-full bg-[#F5EDE4] overflow-hidden p-0.5">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#14B8A6] to-[#0D9488] flex items-center justify-end pr-2 text-[10px] font-bold text-white transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#92400E] to-[#92400E] flex items-center justify-end pr-2 text-[10px] font-bold text-white transition-all duration-500"
                     style={{ width: `${Math.max(leaveClearanceRate, 14)}%` }}
                   >
                     {leaveClearanceRate}%
@@ -749,9 +749,9 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
                     {completedInternships.length}/{cohortInternships.length}
                   </span>
                 </div>
-                <div className="w-full h-5 rounded-full bg-[#E6F7F5] overflow-hidden p-0.5">
+                <div className="w-full h-5 rounded-full bg-[#F5EDE4] overflow-hidden p-0.5">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#2DD4BF] to-[#14B8A6] flex items-center justify-end pr-2 text-[10px] font-bold text-white transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#D6B89C] to-[#92400E] flex items-center justify-end pr-2 text-[10px] font-bold text-white transition-all duration-500"
                     style={{ width: `${Math.max(internshipCompletionRate, 14)}%` }}
                   >
                     {internshipCompletionRate}%
@@ -764,12 +764,12 @@ export const AdvisorDashboardView: React.FC<AdvisorDashboardViewProps> = ({
           {/* Quick Summary Footer */}
           <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-slate-600 font-medium">
-              <Briefcase className="w-4 h-4 text-[#0D9488]" />
+              <Briefcase className="w-4 h-4 text-[#92400E]" />
               <span>{ongoingInternships.length} active internships</span>
             </div>
             <button
               onClick={() => onNavigateTab('internships')}
-              className="font-bold text-[#0D9488] hover:text-[#0F766E] cursor-pointer"
+              className="font-bold text-[#92400E] hover:text-[#78350F] cursor-pointer"
             >
               View →
             </button>

@@ -97,14 +97,14 @@ export const ODDetailAdvisorView: React.FC<ODDetailAdvisorViewProps> = ({ odRequ
       </div>
 
       {/* Main OD Info Card */}
-      <div className="bg-white border border-[#DCEEEB] rounded-3xl p-6 space-y-6">
+      <div className="bg-white border border-[#E8D8C8] rounded-3xl p-6 space-y-6">
         
         {/* Title & Status */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-100">
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
               {(currentOD.od_category || 'External') === 'Internal' ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase bg-[#EFF9F7] text-[#0F766E] border border-[#CBECE6]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase bg-[#FAF6F2] text-[#78350F] border border-[#E8D8C8]">
                   <Building2 className="w-3.5 h-3.5" /> Internal OD
                 </span>
               ) : (
@@ -112,13 +112,13 @@ export const ODDetailAdvisorView: React.FC<ODDetailAdvisorViewProps> = ({ odRequ
                   <Globe className="w-3.5 h-3.5" /> External OD
                 </span>
               )}
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase bg-[#EFF9F7] text-[#0D9488] border border-[#CBECE6]">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase bg-[#FAF6F2] text-[#92400E] border border-[#E8D8C8]">
                 {currentOD.request_type} OD
               </span>
               <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${
                 isTutor 
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : 'bg-[#EFF9F7] text-[#0F766E] border border-[#CBECE6]'
+                  : 'bg-[#FAF6F2] text-[#78350F] border border-[#E8D8C8]'
               }`}>
                 {isTutor ? 'Batch Approved Record' : 'Advisor Review Mode'}
               </span>

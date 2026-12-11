@@ -187,10 +187,10 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
     <div className="space-y-6 max-w-7xl mx-auto pb-20">
       
       {/* Page Header */}
-      <div className="bg-white p-6 rounded-3xl border border-[#DCEEEB] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-6 rounded-3xl border border-[#E8D8C8] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#EFF9F7] text-[#0D9488] flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-[#FAF6F2] text-[#92400E] flex items-center justify-center font-bold">
               <Briefcase className="w-5 h-5" />
             </div>
             <div>
@@ -206,7 +206,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           <button
             onClick={exportToCSV}
             disabled={filteredInternships.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white text-xs font-semibold hover:opacity-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-teal-600/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#92400E] to-[#78350F] text-white text-xs font-semibold hover:opacity-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-amber-800/20"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -224,14 +224,14 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           </div>
         </div>
 
-        <div className="p-5 bg-[#EFF9F7] rounded-3xl border border-[#CBECE6] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#0D9488]">
+        <div className="p-5 bg-[#FAF6F2] rounded-3xl border border-[#E8D8C8] flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#92400E]">
             <span className="text-[11px] font-bold uppercase tracking-wider">Ongoing</span>
             <Clock className="w-4 h-4" />
           </div>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-3xl font-extrabold text-[#0F766E]">{ongoingCount}</span>
-            <span className="text-xs font-semibold text-[#0D9488]">Active</span>
+            <span className="text-3xl font-extrabold text-[#78350F]">{ongoingCount}</span>
+            <span className="text-xs font-semibold text-[#92400E]">Active</span>
           </div>
         </div>
 
@@ -264,7 +264,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
       </div>
 
       {/* Search and Filters Bar */}
-      <div className="bg-white p-5 rounded-3xl border border-[#DCEEEB] space-y-4">
+      <div className="bg-white p-5 rounded-3xl border border-[#E8D8C8] space-y-4">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
           
           {/* Search Box */}
@@ -275,7 +275,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               placeholder="Search by student, roll no, company, skills..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-full text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 focus:border-[#0D9488] transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-full text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#92400E]/20 focus:border-[#92400E] transition-all"
             />
             {searchQuery && (
               <button
@@ -288,13 +288,13 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
           </div>
 
           {/* Cohort Scoping Toggle */}
-          <div className="flex items-center gap-1 bg-[#EFF9F7] border border-[#CBECE6] p-1 rounded-full self-stretch md:self-auto">
+          <div className="flex items-center gap-1 bg-[#FAF6F2] border border-[#E8D8C8] p-1 rounded-full self-stretch md:self-auto">
             <button
               onClick={() => setScopeFilter('COHORT')}
               className={`flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 scopeFilter === 'COHORT'
-                  ? 'bg-[#0D9488] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-[#0F766E]'
+                  ? 'bg-[#92400E] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-[#78350F]'
               }`}
             >
               My Cohort ({totalCohort})
@@ -303,8 +303,8 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               onClick={() => setScopeFilter('ALL')}
               className={`flex-1 md:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 scopeFilter === 'ALL'
-                  ? 'bg-[#0D9488] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-[#0F766E]'
+                  ? 'bg-[#92400E] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-[#78350F]'
               }`}
             >
               All Students ({(internships || []).length})
@@ -315,15 +315,15 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
         {/* Compact Filter Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
           {/* Primary Segmented Approval Bar */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFF9F7] border border-[#CBECE6] w-fit overflow-x-auto">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#FAF6F2] border border-[#E8D8C8] w-fit overflow-x-auto">
             {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((a) => (
               <button
                 key={a}
                 onClick={() => setApprovalFilter(a)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   approvalFilter === a
-                    ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-[#0F766E]'
+                    ? 'bg-gradient-to-r from-[#92400E] to-[#78350F] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-[#78350F]'
                 }`}
               >
                 {a === 'ALL' ? 'All Approvals' : a.charAt(0) + a.slice(1).toLowerCase()}
@@ -337,7 +337,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'ALL' | 'Ongoing' | 'Completed')}
               aria-label="Filter by status"
-              className="px-3.5 py-2 bg-[#F5FCFB] border border-[#DCEEEB] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488] cursor-pointer"
+              className="px-3.5 py-2 bg-[#FDFBF9] border border-[#E8D8C8] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#92400E] cursor-pointer"
             >
               <option value="ALL">Status: All</option>
               <option value="Ongoing">Status: Ongoing</option>
@@ -348,7 +348,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value as 'ALL' | 'Internal' | 'External')}
               aria-label="Filter by type"
-              className="px-3.5 py-2 bg-[#F5FCFB] border border-[#DCEEEB] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488] cursor-pointer"
+              className="px-3.5 py-2 bg-[#FDFBF9] border border-[#E8D8C8] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#92400E] cursor-pointer"
             >
               <option value="ALL">Type: All</option>
               <option value="Internal">Type: Internal</option>
@@ -359,7 +359,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               value={locationTypeFilter}
               onChange={(e) => setLocationTypeFilter(e.target.value)}
               aria-label="Filter by mode"
-              className="px-3.5 py-2 bg-[#F5FCFB] border border-[#DCEEEB] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0D9488] cursor-pointer"
+              className="px-3.5 py-2 bg-[#FDFBF9] border border-[#E8D8C8] rounded-full text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#92400E] cursor-pointer"
             >
               <option value="ALL">Mode: All</option>
               <option value="On-site">Mode: On-site</option>
@@ -391,9 +391,9 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
 
       {/* Internship Cards Grid */}
       {filteredInternships.length === 0 ? (
-        <div className="bg-white border border-dashed border-[#CBECE6] rounded-3xl p-16 text-center flex flex-col items-center justify-center">
-          <div className="w-16 h-16 rounded-full bg-[#EFF9F7] flex items-center justify-center mb-4">
-            <Briefcase className="w-8 h-8 text-[#0D9488]" />
+        <div className="bg-white border border-dashed border-[#E8D8C8] rounded-3xl p-16 text-center flex flex-col items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-[#FAF6F2] flex items-center justify-center mb-4">
+            <Briefcase className="w-8 h-8 text-[#92400E]" />
           </div>
           <h3 className="text-base font-bold text-slate-900 mb-1">No internships found</h3>
           <p className="text-xs text-slate-500 max-w-md">
@@ -410,7 +410,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                 setApprovalFilter('ALL');
                 setLocationTypeFilter('ALL');
               }}
-              className="mt-4 px-5 py-2 bg-[#EFF9F7] text-[#0F766E] text-xs font-bold rounded-full hover:bg-[#DFF3EF] transition-colors cursor-pointer"
+              className="mt-4 px-5 py-2 bg-[#FAF6F2] text-[#78350F] text-xs font-bold rounded-full hover:bg-[#EFE3D5] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -429,16 +429,16 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
               <div
                 key={item.id}
                 onClick={() => onSelectInternship(item)}
-                className="bg-white rounded-3xl border border-[#DCEEEB] hover:border-[#0D9488]/60 hover:shadow-lg hover:shadow-teal-900/5 transition-all duration-200 cursor-pointer flex flex-col justify-between p-5 gap-4 group"
+                className="bg-white rounded-3xl border border-[#E8D8C8] hover:border-[#92400E]/60 hover:shadow-lg hover:shadow-amber-950/5 transition-all duration-200 cursor-pointer flex flex-col justify-between p-5 gap-4 group"
               >
                 {/* Top Row: Student + Single Approval Pill */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-2xl bg-[#EFF9F7] border border-[#CBECE6] text-[#0F766E] font-extrabold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-2xl bg-[#FAF6F2] border border-[#E8D8C8] text-[#78350F] font-extrabold text-xs flex items-center justify-center shrink-0">
                       {st.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900 truncate group-hover:text-[#0F766E] transition-colors">
+                      <p className="text-xs font-bold text-slate-900 truncate group-hover:text-[#78350F] transition-colors">
                         {st.name}
                       </p>
                       <p className="text-[11px] text-slate-400 font-medium truncate">
@@ -471,11 +471,11 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
 
                 {/* Role & Organization Hero */}
                 <div className="space-y-1.5">
-                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#0F766E] transition-colors line-clamp-1">
+                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#78350F] transition-colors line-clamp-1">
                     {item.title}
                   </h3>
                   <div className="flex items-center gap-1.5 text-xs text-slate-600 font-semibold">
-                    <Building2 className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                    <Building2 className="w-3.5 h-3.5 text-[#92400E] shrink-0" />
                     <span className="truncate">{item.organization}</span>
                     {item.company_website && (
                       <a
@@ -483,7 +483,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="text-slate-400 hover:text-[#0D9488] ml-0.5 shrink-0"
+                        className="text-slate-400 hover:text-[#92400E] ml-0.5 shrink-0"
                       >
                         <ExternalLink className="w-3 h-3" />
                       </a>
@@ -493,28 +493,28 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                     {item.internship_type}
                     {item.location_type ? ` • ${item.location_type}` : ''}
                     {' • '}
-                    <span className={item.status === 'Completed' ? 'text-emerald-600 font-semibold' : 'text-[#0D9488] font-semibold'}>
+                    <span className={item.status === 'Completed' ? 'text-emerald-600 font-semibold' : 'text-[#92400E] font-semibold'}>
                       {item.status}
                     </span>
                   </p>
                 </div>
 
                 {/* Soft Bento Metadata Box */}
-                <div className="bg-[#F6FCFB] border border-[#E4F4F1] rounded-2xl p-3.5 space-y-2.5 text-xs">
+                <div className="bg-[#FDFBF9] border border-[#E8D8C8] rounded-2xl p-3.5 space-y-2.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 text-slate-600 font-medium min-w-0 truncate">
-                      <Calendar className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                      <Calendar className="w-3.5 h-3.5 text-[#92400E] shrink-0" />
                       <span className="truncate">
                         {item.start_date} → {item.status === 'Ongoing' ? 'Present' : item.end_date || 'N/A'}
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-[#0F766E] bg-white border border-[#CBECE6] px-2 py-0.5 rounded-full shrink-0">
+                    <span className="text-[10px] font-bold text-[#78350F] bg-white border border-[#E8D8C8] px-2 py-0.5 rounded-full shrink-0">
                       {durationStr}
                     </span>
                   </div>
 
                   {(item.mentors?.[0]?.name || hasDocs) && (
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E4F4F1] text-[11px]">
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E8D8C8] text-[11px]">
                       {item.mentors?.[0]?.name ? (
                         <span className="text-slate-500 truncate">
                           Mentor: <strong className="text-slate-800">{item.mentors[0].name}</strong>
@@ -526,7 +526,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                       {hasDocs && (
                         <div className="flex items-center gap-1 shrink-0">
                           {item.documents?.offer_letter && (
-                            <span className="px-2 py-0.5 bg-white border border-[#CBECE6] text-[#0F766E] rounded-full text-[9px] font-bold">
+                            <span className="px-2 py-0.5 bg-white border border-[#E8D8C8] text-[#78350F] rounded-full text-[9px] font-bold">
                               Offer
                             </span>
                           )}
@@ -548,9 +548,9 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
 
                 {/* Minimalist Footer */}
                 <div className="pt-1 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] group-hover:translate-x-0.5 transition-transform">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#78350F] group-hover:translate-x-0.5 transition-transform">
                     <span>View Details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#0D9488]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#92400E]" />
                   </span>
 
                   <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
@@ -559,7 +559,7 @@ export const AdvisorInternshipsView: React.FC<AdvisorInternshipsViewProps> = ({
                         type="button"
                         disabled={isReviewing}
                         onClick={(e) => handleQuickReview(e, item.id, 'APPROVED')}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:opacity-95 disabled:opacity-50 text-white text-[11px] font-bold shadow-xs transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#92400E] to-[#78350F] hover:opacity-95 disabled:opacity-50 text-white text-[11px] font-bold shadow-xs transition-all cursor-pointer"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Approve</span>

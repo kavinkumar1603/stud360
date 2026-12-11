@@ -25,15 +25,15 @@ export const InternshipDetailView: React.FC<InternshipDetailViewProps> = ({ inte
   const isAdvisor = role === 'ADVISOR';
   const theme = isAdvisor
     ? {
-        cardBorder: 'border-[#DCEEEB]',
-        softBg: 'bg-[#EFF9F7]',
-        accentText: 'text-[#0D9488]',
-        accentHover: 'hover:text-[#0F766E]',
-        pillBg: 'bg-[#EFF9F7] text-[#0F766E] border-[#CBECE6]',
-        avatarGrad: 'from-[#0D9488] to-[#0F766E]',
-        bannerGrad: 'from-[#0D9488] to-[#0F766E]',
-        bannerSub: 'text-teal-100',
-        editBtn: 'bg-[#EFF9F7] text-[#0F766E] hover:bg-[#DFF3EF]'
+        cardBorder: 'border-[#E8D8C8]',
+        softBg: 'bg-[#FAF6F2]',
+        accentText: 'text-[#92400E]',
+        accentHover: 'hover:text-[#78350F]',
+        pillBg: 'bg-[#FAF6F2] text-[#78350F] border-[#E8D8C8]',
+        avatarGrad: 'from-[#92400E] to-[#78350F]',
+        bannerGrad: 'from-[#92400E] to-[#78350F]',
+        bannerSub: 'text-amber-100',
+        editBtn: 'bg-[#FAF6F2] text-[#78350F] hover:bg-[#EFE3D5]'
       }
     : {
         cardBorder: 'border-[#DCE8FD]',

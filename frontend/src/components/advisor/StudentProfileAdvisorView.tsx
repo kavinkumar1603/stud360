@@ -48,15 +48,15 @@ export const StudentProfileAdvisorView: React.FC<StudentProfileAdvisorViewProps>
       </button>
 
       {/* Student Profile Overview Card */}
-      <div className="bg-white border border-[#DCEEEB] rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6">
-        <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#0D9488] to-[#0F766E] text-white font-bold text-xl flex items-center justify-center shrink-0 shadow-md shadow-teal-600/20">
+      <div className="bg-white border border-[#E8D8C8] rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6">
+        <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#92400E] to-[#78350F] text-white font-bold text-xl flex items-center justify-center shrink-0 shadow-md shadow-amber-800/20">
           {student.name.split(' ').map((n) => n[0]).join('')}
         </div>
 
         <div className="space-y-1 text-center sm:text-left flex-1">
           <div className="flex items-center justify-center sm:justify-start gap-2">
             <h1 className="text-xl font-bold text-slate-900">{student.name}</h1>
-            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#EFF9F7] text-[#0F766E] border border-[#CBECE6]">
+            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#FAF6F2] text-[#78350F] border border-[#E8D8C8]">
               Advisee Profile
             </span>
           </div>
@@ -71,14 +71,14 @@ export const StudentProfileAdvisorView: React.FC<StudentProfileAdvisorViewProps>
       </div>
 
       {/* Tabs: OD History & Internships */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFF9F7] border border-[#CBECE6]">
+      <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#FAF6F2] border border-[#E8D8C8]">
         <button
           id="tab-advisor-student-od"
           onClick={() => setActiveTab('od_history')}
           className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'od_history'
-              ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-xs'
-              : 'text-slate-600 hover:text-[#0F766E]'
+              ? 'bg-gradient-to-r from-[#92400E] to-[#78350F] text-white shadow-xs'
+              : 'text-slate-600 hover:text-[#78350F]'
           }`}
         >
           <FileText className="w-3.5 h-3.5" />
@@ -90,8 +90,8 @@ export const StudentProfileAdvisorView: React.FC<StudentProfileAdvisorViewProps>
           onClick={() => setActiveTab('internships')}
           className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'internships'
-              ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-xs'
-              : 'text-slate-600 hover:text-[#0F766E]'
+              ? 'bg-gradient-to-r from-[#92400E] to-[#78350F] text-white shadow-xs'
+              : 'text-slate-600 hover:text-[#78350F]'
           }`}
         >
           <Briefcase className="w-3.5 h-3.5" />

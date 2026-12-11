@@ -117,7 +117,7 @@ export const MyStudentsView: React.FC<MyStudentsViewProps> = ({ onSelectStudent 
               {selectedClass ? `${selectedClass.name} - Students` : 'My Advisees Cohorts'}
             </h1>
             {!selectedClass && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0D9488] text-white">{allDisplayClasses.length}</span>
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#92400E] text-white">{allDisplayClasses.length}</span>
             )}
           </div>
           <p className="text-xs text-slate-400 font-medium mt-0.5 max-w-2xl">
@@ -139,7 +139,7 @@ export const MyStudentsView: React.FC<MyStudentsViewProps> = ({ onSelectStudent 
           {!selectedClass && (
             <button 
               onClick={() => setIsAddClassModalOpen(true)}
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white text-xs font-semibold hover:opacity-95 shadow-md shadow-teal-600/20 flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#92400E] to-[#78350F] text-white text-xs font-semibold hover:opacity-95 shadow-md shadow-amber-800/20 flex items-center gap-1.5 cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Add Class</span>
@@ -162,7 +162,7 @@ export const MyStudentsView: React.FC<MyStudentsViewProps> = ({ onSelectStudent 
           {selectedClass && (
             <button 
               onClick={() => setIsAddStudentModalOpen(true)}
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white text-xs font-semibold hover:opacity-95 shadow-md shadow-teal-600/20 flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#92400E] to-[#78350F] text-white text-xs font-semibold hover:opacity-95 shadow-md shadow-amber-800/20 flex items-center gap-1.5 cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Add Student</span>
@@ -177,13 +177,13 @@ export const MyStudentsView: React.FC<MyStudentsViewProps> = ({ onSelectStudent 
             <div 
               key={cls.id} 
               onClick={() => setSelectedClass(cls)}
-              className="bg-white border border-[#DCEEEB] rounded-3xl p-6 hover:border-[#5EEAD4] transition-all cursor-pointer group flex flex-col justify-between min-h-[160px]"
+              className="bg-white border border-[#E8D8C8] rounded-3xl p-6 hover:border-[#D6B89C] transition-all cursor-pointer group flex flex-col justify-between min-h-[160px]"
             >
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-[#EFF9F7] text-[#0D9488] rounded-2xl flex items-center justify-center group-hover:bg-[#0D9488] group-hover:text-white transition-colors">
+                <div className="w-12 h-12 bg-[#FAF6F2] text-[#92400E] rounded-2xl flex items-center justify-center group-hover:bg-[#92400E] group-hover:text-white transition-colors">
                   <Users className="w-6 h-6" />
                 </div>
-                <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-[#0D9488] transition-colors" />
+                <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-[#92400E] transition-colors" />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">{cls.name || 'Unknown Class'}</h3>
@@ -194,12 +194,12 @@ export const MyStudentsView: React.FC<MyStudentsViewProps> = ({ onSelectStudent 
             </div>
           ))}
           {allDisplayClasses.length === 0 && (
-            <div className="col-span-full py-12 text-center border-2 border-dashed border-[#CBECE6] rounded-3xl bg-white">
-              <BookOpen className="w-8 h-8 text-[#0D9488] mx-auto mb-3" />
+            <div className="col-span-full py-12 text-center border-2 border-dashed border-[#E8D8C8] rounded-3xl bg-white">
+              <BookOpen className="w-8 h-8 text-[#92400E] mx-auto mb-3" />
               <p className="text-sm font-bold text-slate-600">No classes assigned yet.</p>
               <button 
                 onClick={() => setIsAddClassModalOpen(true)}
-                className="mt-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white text-xs font-semibold hover:opacity-95 transition-all cursor-pointer"
+                className="mt-4 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#92400E] to-[#78350F] text-white text-xs font-semibold hover:opacity-95 transition-all cursor-pointer"
               >
                 Add Your First Class
               </button>

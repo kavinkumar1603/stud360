@@ -85,7 +85,7 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-2xl bg-[#EFF9F7] text-[#0D9488] flex items-center justify-center">
+              <span className="w-9 h-9 rounded-2xl bg-[#FAF6F2] text-[#92400E] flex items-center justify-center">
                 <FileText className="w-4 h-4" />
               </span>
               OD Applications
@@ -94,14 +94,14 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
               Review and track student OD requests
             </p>
 
-            <div className="flex bg-[#EFF9F7] border border-[#CBECE6] p-1 rounded-full w-fit">
+            <div className="flex bg-[#FAF6F2] border border-[#E8D8C8] p-1 rounded-full w-fit">
               {['ALL', 'INDIVIDUAL', 'TEAM'].map((typeFilter) => (
                 <button
                   key={typeFilter}
                   onClick={() => setActiveType(typeFilter as any)}
                   className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${activeType === typeFilter
-                      ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-[#0F766E]'
+                      ? 'bg-gradient-to-r from-[#92400E] to-[#78350F] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-[#78350F]'
                     }`}
                 >
                   {typeFilter === 'ALL' ? 'All Types' : typeFilter === 'INDIVIDUAL' ? 'Individual' : 'Team'}
@@ -112,7 +112,7 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
 
           <div className="flex flex-col gap-3 shrink-0">
             {/* Status Indicator / Filter */}
-            <div className="flex bg-[#EFF9F7] border border-[#CBECE6] p-1 rounded-full self-start sm:self-end flex-wrap">
+            <div className="flex bg-[#FAF6F2] border border-[#E8D8C8] p-1 rounded-full self-start sm:self-end flex-wrap">
               {['ALL', 'PENDING', 'APPROVED', 'REJECTED'].map((filter) => {
                 const count = allRequests.filter(od => {
                   if (filter !== 'ALL' && od.advisor_status !== filter) return false;
@@ -127,8 +127,8 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
                     key={filter}
                     onClick={() => setActiveFilter(filter as any)}
                     className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${activeFilter === filter
-                        ? 'bg-gradient-to-r from-[#0D9488] to-[#0F766E] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-[#0F766E]'
+                        ? 'bg-gradient-to-r from-[#92400E] to-[#78350F] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-[#78350F]'
                       }`}
                   >
                     {filter === 'ALL' ? 'All Status' : filter.charAt(0) + filter.slice(1).toLowerCase()} ({count})
@@ -142,7 +142,7 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
               <select
                 value={selectedAY}
                 onChange={(e) => setSelectedAY(e.target.value)}
-                className="px-4 py-2 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0D9488] transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-[#92400E] transition-colors cursor-pointer"
               >
                 {['ALL', '2026-2027', '2027-2028', '2028-2029', '2029-2030'].map(ay => (
                   <option key={ay} value={ay}>{ay === 'ALL' ? 'All Years' : ay}</option>
@@ -152,7 +152,7 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
               <select
                 value={selectedSem}
                 onChange={(e) => setSelectedSem(e.target.value)}
-                className="px-4 py-2 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-[#0D9488] transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-[#92400E] transition-colors cursor-pointer"
               >
                 {['ALL', 'Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'].map(sem => (
                   <option key={sem} value={sem}>{sem === 'ALL' ? 'All Semesters' : sem}</option>
@@ -165,8 +165,8 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
 
       {/* List or Empty State */}
       {displayedRequests.length === 0 ? (
-        <div className="bg-white border border-[#DCEEEB] rounded-3xl p-12 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-[#EFF9F7] text-[#0D9488] mx-auto flex items-center justify-center">
+        <div className="bg-white border border-[#E8D8C8] rounded-3xl p-12 text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-[#FAF6F2] text-[#92400E] mx-auto flex items-center justify-center">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <h3 className="text-base font-bold text-slate-900">
@@ -177,7 +177,7 @@ export const AdvisorODRequestsView: React.FC<AdvisorODRequestsViewProps> = ({
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-[#DCEEEB] rounded-3xl divide-y divide-slate-100 overflow-hidden">
+        <div className="bg-white border border-[#E8D8C8] rounded-3xl divide-y divide-slate-100 overflow-hidden">
           {displayedRequests.map((od) => {
             const isPrimary = isBatchStudent(od.student_id, od.student_roll);
             const batchTeamMember = isTutor && !isPrimary && Array.isArray(od.team_members)
